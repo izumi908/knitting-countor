@@ -357,7 +357,7 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     var by={}, undated=0;
     logs.forEach(function(l){
       if(!l.date){undated++; return;}
-      var o=by[l.date]||(by[l.date]={rows:0,st:0}); o.rows++; o.st+=l.total;
+      var o=by[l.date]||(by[l.date]={rows:0,st:0});o.rows++; o.st+=Number(l.total)||0; 
     });
     var dim=new Date(cal.y,cal.m+1,0).getDate(), lead=new Date(cal.y,cal.m,1).getDay();
     var pre=cal.y+'-'+pad(cal.m+1)+'-', mx=0, mrows=0, mst=0, mdays=0, d, o;
@@ -441,7 +441,7 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     var total=c.log.reduce(function(a,l){return a+l.total;},0);
     $('logWrap').innerHTML=c.log.length
       ? '<table><thead><tr><th>段数</th><th>目数</th></tr></thead><tbody>'+
-        c.log.slice().reverse().map(function(l){return '<tr><td>'+l.row+'</td><td>'+l.total+'</td></tr>';}).join('')+
+        c.log.slice().reverse().map(function(l){return '<tr><td>'+esc(l.row)+'</td><td>'+esc(l.total)+'</td></tr>';}).join('')
         '</tbody></table><div class="sum">合計 '+total+'目</div>'
       : '<p class="empty">完了した段がここに記録されます</p>';
     $('undoRow').disabled=!c.log.length;
