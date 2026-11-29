@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>編み物カウンター</title>
-<meta name="robots" content="noindex">
 <style>
 :root{--bg:#e4ebf3;--card:#f6f9fc;--ink:#14213d;--or:#3a6ea5;--or2:#2d3a8c;--ok:#23907f;--ng:#d64545;--wh:#fff;
---on-or:#fff;--on-or2:#fff;--on-ok:#fff;--on-ng:#fff;
---sub:color-mix(in srgb,var(--ink) 72%,var(--card));--line:color-mix(in srgb,var(--or) 40%,var(--card));
+--on-or:#fff;--on-or2:#fff;--on-ok:#fff;--on-ng:#fff;--acc:var(--or);--on-acc:var(--on-or);
+--sub:color-mix(in srgb,var(--ink) 72%,var(--card));--line:color-mix(in srgb,var(--acc) 40%,var(--card));
 color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#18222f;--ink:#e6edf5;--or:#5b8fd0;--or2:#5468d6;--ok:#2aa592;--ng:#ee7468;--wh:#223042;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1620;--card:#18222f;--ink:#e6edf5;--or:#5b8fd0;--or2:#5468d6;--ok:#2aa592;--ng:#ee7468;--wh:#223042;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#18222f;--ink:#e6edf5;--or:#5b8fd0;--or2:#5468d6;--ok:#2aa592;--ng:#ee7468;--wh:#223042;--on-or:#0f1620;--on-ok:#08201b;--on-ng:#2a0c09;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1620;--card:#18222f;--ink:#e6edf5;--or:#5b8fd0;--or2:#5468d6;--ok:#2aa592;--ng:#ee7468;--wh:#223042;--on-or:#0f1620;--on-ok:#08201b;--on-ng:#2a0c09;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -23,12 +22,13 @@ button{border:0;border-radius:10px;cursor:pointer;user-select:none;-webkit-user-
 button:active{filter:brightness(.94)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tabs{flex:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 2px 0;margin-bottom:-2px;position:relative;z-index:1}
-.tab{flex:none;padding:7px 14px;font-size:14px;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:color-mix(in srgb,var(--card) 50%,var(--bg));color:var(--sub);border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
-.tab[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:700;border-top:4px solid var(--or);padding-top:5px;box-shadow:0 2px 0 var(--card)}
+.tab{flex:none;padding:7px 14px;font-size:14px;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:color-mix(in srgb,var(--card) 50%,var(--bg));color:var(--sub);border:2px solid var(--line);border-top-color:var(--tc,var(--line));border-bottom:0;border-radius:10px 10px 0 0}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:700;border-top:4px solid var(--tc,var(--acc));padding-top:5px;box-shadow:0 2px 0 var(--card)}
 .tab.add{background:transparent;border-style:dashed;color:var(--sub);font-size:18px;line-height:1}
 .card{flex:none;background:var(--card);border-radius:14px;padding:12px;margin-top:10px;border:2px solid var(--line);outline:2px dashed var(--line);outline-offset:-7px}
 .cnt{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center}
 .cnt button{height:70px;font-size:34px;font-weight:700;padding:0}
+.cnt button.amt{font-size:19px}
 .plus,.steps button,.go,.done,.opt{background:var(--k);box-shadow:0 4px 0 color-mix(in srgb,var(--k) 58%,#000)}
 .plus:active,.steps button:active,.go:active,.done:active,.opt:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--k) 58%,#000);filter:none}
 .plus{--k:var(--ok);color:var(--on-ok)}
@@ -36,13 +36,20 @@ button:active{filter:brightness(.94)}
 .minus:active,.steps.sub button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--k);filter:none}
 .show{text-align:center;min-width:0}
 .num{font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-.prog{height:5px;border-radius:3px;background:var(--line);margin:2px 10% 0;overflow:hidden}
+.prog{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.progrow{display:flex;align-items:center;gap:6px;margin:3px 4px 0}
+.progrow[hidden]{display:none}
+.pct{font-size:11px;line-height:1.2;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rrow{margin:8px 2px 0}
+.rrow .prog i{background:var(--or2)}
+.cmt{font-size:12px;color:var(--sub);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmt[hidden]{display:none}
 .prog[hidden]{display:none}
-.prog i{display:block;height:100%;width:0;background:var(--or);transition:width .15s}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
 .cap{color:var(--sub);font-weight:700;font-size:12px;margin-top:2px}
 .cap:empty{display:none}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;margin-top:12px}
-.steps button{--k:var(--or);height:42px;color:var(--on-or);font-size:17px;font-weight:700;padding:0}
+.steps button{--k:var(--acc);height:42px;color:var(--on-acc);font-size:17px;font-weight:700;padding:0}
 .free{display:flex;gap:6px;margin-top:12px}
 .seg{flex:none;display:flex;gap:4px}
 .seg button{width:52px;height:42px;padding:0;background:transparent;border:2px solid var(--line);color:var(--sub);font-weight:700;font-size:14px}
@@ -53,14 +60,16 @@ button:active{filter:brightness(.94)}
 .go.s{--k:var(--ng);color:var(--on-ng)}
 .logcard{flex:1;min-height:170px;display:flex;flex-direction:column}
 .head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.now{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.now{display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0}
 .now .k{font-size:15px;font-weight:700;color:var(--sub)}
 .now .big{font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.opt{--k:var(--or);color:var(--on-or);padding:8px 14px;font-size:13px;font-weight:700}
+.opt{--k:var(--acc);color:var(--on-acc);flex:none;padding:8px 14px;font-size:13px;font-weight:700}
 .done{--k:var(--or2);flex:none;width:100%;margin-top:10px;height:50px;color:var(--on-or2);font-weight:700;font-size:17px}
 .done.ready{outline:3px solid var(--ok);outline-offset:3px}
 .scroll{flex:1;min-height:0;overflow-y:auto;margin-top:10px}
-.opts{display:grid;gap:10px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.opts label:not(.chk){grid-template-columns:minmax(0,1fr)}
+.opts select,.opts textarea{width:100%;min-width:0;max-width:100%}
 .first{border-top-left-radius:0;margin-top:0}
 .opts[hidden]{display:none}
 .opts label{display:grid;gap:3px;color:var(--sub);font-size:13px}
@@ -81,15 +90,55 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
 .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;font-size:14px;color:var(--sub)}
 .pr input{flex:none;width:56px;height:36px;padding:2px;border:2px solid var(--line);border-radius:8px;background:var(--wh)}
 .reset{width:100%;margin-top:8px;padding:10px;border:2px solid var(--line);background:transparent;font-size:14px}
-.now .goal{font-size:13px;color:var(--sub);margin-left:2px}
+.now .goal{font-size:13px;color:var(--sub);margin-left:2px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .now .goal[hidden]{display:none}
 .sheet{position:fixed;inset:0;z-index:10}
 .sheet[hidden]{display:none}
 .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;max-height:85%;overflow-y:auto;background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;max-height:85%;overflow-y:auto;overflow-x:hidden;background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px))}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .sheet-head h2{margin:0;font-size:17px}
 .sheet-x{background:var(--wh);border:2px solid var(--line);padding:8px 16px;font-size:14px;font-weight:700}
+.opts .chk{display:flex;align-items:center;gap:10px;font-size:14px}
+.opts .chk input{flex:none;width:22px;height:22px;padding:0;accent-color:var(--or)}
+.opts select,.opts textarea{padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--wh);color:var(--ink);font:inherit;font-size:16px}
+.opts textarea{resize:vertical;min-height:72px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.caltitle{font-weight:700}
+.calnav{width:40px;height:34px;background:var(--wh);border:2px solid var(--line);font-size:18px;line-height:1;padding:0}
+.seg2{display:flex;gap:4px;margin:6px 0}
+.seg2 button{padding:6px 12px;border:2px solid var(--line);background:transparent;color:var(--sub);font-size:13px;font-weight:700}
+.seg2 button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.wd{text-align:center;font-size:11px;color:var(--sub)}
+.day{height:44px;padding:0;border:2px solid var(--line);background:transparent;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.2;color:var(--sub)}
+.day b{font-size:14px;color:var(--ink);min-height:1.2em}
+.day.today{border-color:var(--or2)}
+.day.sel{outline:2px solid var(--ink);outline-offset:1px}
+.calnote{margin:8px 0 0;font-size:12px;color:var(--sub)}
+.calsum{margin-top:8px;font-size:13px;color:var(--sub);line-height:1.6}
+.opts .clr{display:grid;gap:6px;color:var(--sub);font-size:13px}
+.sws{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opts .sw{width:30px;height:30px;padding:0;border:3px solid transparent;border-radius:50%}
+.opts .sw[aria-pressed="true"]{border-color:var(--ink)}
+.opts .sws input[type="color"]{width:36px;height:30px;padding:1px;border-radius:8px}
+.opts .sws button#tabColorReset{padding:5px 10px;font-size:13px}
+.amtwrap{position:relative;flex:1;min-width:0}
+.amtwrap input{width:100%;padding-right:42px}
+#amtClr{position:absolute;right:5px;top:5px;width:32px;height:32px;padding:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:18px;line-height:1}
+.opts .grp{margin:8px 0 0;padding-top:12px;border-top:2px solid var(--line);font-size:14px;color:var(--ink)}
+.opts .grp:first-child{margin-top:0;padding-top:0;border-top:0}
+.hint{margin:0;font-size:12px;line-height:1.5;color:var(--sub)}
+.std summary{cursor:pointer;font-size:13px;color:var(--sub)}
+.std ul{margin:6px 0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.std button{width:100%;margin-top:4px}
+.doc summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;padding:2px 0}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::before{content:"▸ ";color:var(--sub)}
+.doc details[open] summary::before{content:"▾ "}
+.doc details ul{margin-top:8px}
+.pr input:disabled{opacity:.35;cursor:not-allowed}
+.palnote{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -101,7 +150,7 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
       <button class="minus" id="minus" aria-label="1目減らす">−</button>
       <div class="show">
         <div class="num" id="num" aria-live="polite">0</div>
-        <div class="prog" id="prog" hidden><i id="progI"></i></div>
+        <div class="progrow" id="sprog" hidden><div class="prog"><i id="progI"></i></div><span class="pct" id="spct"></span></div>
         <div class="cap" id="cap"></div>
       </div>
       <button class="plus" id="plus" aria-label="1目増やす">+</button>
@@ -109,17 +158,19 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     <div class="steps" id="steps"></div>
     <div class="free">
       <div class="seg" role="group" aria-label="ボタンの動作">
-        <button class="a" id="mAdd" aria-pressed="true">加算</button>
-        <button class="s" id="mSub" aria-pressed="false">減算</button>
+        <button class="a" id="mAdd" aria-pressed="true">足す</button>
+        <button class="s" id="mSub" aria-pressed="false">引く</button>
       </div>
-      <input id="amt" type="number" inputmode="numeric" min="1" placeholder="任意の目数" aria-label="任意の目数">
-      <button class="go" id="amtGo">実行</button>
+      <div class="amtwrap"><input id="amt" type="number" inputmode="numeric" min="1" placeholder="数を入れて＋／−" aria-label="任意の目数（＋／−で反映）"><button id="amtClr" aria-label="入力を消す" hidden>×</button></div>
+      
     </div>
   </section>
 
   <section class="card logcard">
     <div class="head"><div class="now" aria-live="polite"><span class="k">現在</span><span class="big" id="rowNow">1</span><span class="k">段目</span><span class="goal" id="rowGoal" hidden></span></div><button class="opt" id="optBtn" aria-expanded="false">オプション</button></div>
-    <button class="done" id="done">段数登録して次へ</button>
+    <div class="progrow rrow" id="rprog" hidden><div class="prog"><i id="rprogI"></i></div><span class="pct" id="rpct"></span></div>
+    <div class="cmt" id="cmt" hidden></div>
+    <button class="done" id="done">この段を記録</button>
     <div class="scroll">
       <div id="logWrap"></div>
     </div>
@@ -130,42 +181,61 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
   <div class="sheet-panel">
     <div class="sheet-head"><h2>オプション</h2><button class="sheet-x" id="sheetX">閉じる</button></div>
     <div class="opts" id="opts">
-        <label>カウンター名<input id="nameIn" maxlength="30"></label>
-        <label>目標目数（1段あたり。空欄で未設定）<input id="tgtIn" type="number" inputmode="numeric" min="1"></label>
+    <h3 class="grp">このカウンターの設定</h3>
+    <label>カウンター名<input id="nameIn" maxlength="30"></label>
+    <div class="clr"><span>このカウンターの色テンプレート（ボタン・線・背景の色合いが変わります）</span><div class="sws" id="sws"></div></div>
+    <label>目標目数（1段あたり。空欄で未設定）<input id="tgtIn" type="number" inputmode="numeric" min="1"></label>
     <label>目標段数（全体。空欄で未設定）<input id="goalIn" type="number" inputmode="numeric" min="1"></label>
-        <label>現在の段の番号（途中の段から始めるときに変更）<input id="rowIn" type="number" inputmode="numeric" min="1"></label>
-        <button id="undoRow">直前の段の完了を取り消す</button>
-        <button id="zero">この段の目数を0に戻す</button>
-        <button class="danger" id="clearLog">ログをすべて消去</button>
-        <button class="danger" id="delCounter">このカウンターを削除</button>
-      </div>
+    <label>現在の段の番号（途中の段から始めるときに変更）<input id="rowIn" type="number" inputmode="numeric" min="1"></label>
+    <button id="undoRow">直前の段の記録を取り消す</button>
+    <button id="zero">この段の目数を0に戻す</button>
+    <button class="danger" id="clearLog">ログをすべて消去</button>
+    <button class="danger" id="delCounter">このカウンターを削除</button>
+    <h3 class="grp">すべてのカウンター共通の設定</h3>
+    <label>表示モード<select id="themeSel"><option value="auto">端末の設定に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
+    <label class="chk"><input type="checkbox" id="pctChk">進捗バーの右に割合（%）を表示</label>
+    <label>応援コメントの頻度<select id="freqSel"><option value="off">出さない</option><option value="ms">区切りのときだけ</option><option value="10">10段ごと ＋ 区切り</option><option value="5">5段ごと ＋ 区切り</option><option value="1">毎段 ＋ 区切り</option></select></label>
+    <p class="hint" id="freqHint"></p>
+    <label>自分のコメント（空欄なら標準の文）<textarea id="cmtIn" rows="3" maxlength="400"></textarea></label>
+    <details class="std"><summary>標準の文を見る</summary><ul id="stdList"></ul><button id="stdFill">標準の文を入力欄に入れて、編集する</button><p class="hint">「10段ごと」などの頻度のときに出る文です。入力欄には、1行に1つ書きます。{name}はカウンター名、{today}は今日記録した段数、{r}は記録した段数に置き換わります。</p></details>
+  </div>
   </div>
 </div>
 
 <div class="below">
   <section class="card doc">
-    <h2>使い方</h2>
-    <ul>
-      <li><b>目数を数える</b>: 左の「−」と右の「+」は1目ずつ動きます。1〜10のボタンは押した数だけ加算します。11以上は「任意の目数」に入力して「実行」を押します。</li>
-      <li><b>まとめて減らす</b>: 「減算」を押すと、1〜10のボタンと入力欄が減らす動作になります（「−4」のように表示）。「加算」で戻ります。0より下にはなりません。</li>
-      <li><b>段を終える</b>: 「段数登録して次へ」を押すと、その段の目数がログに記録され、目数が0に戻り、現在の段が1つ進みます。</li>
-      <li><b>目標の目数（1段あたり）</b>: オプションの「目標目数」を入れると、目数の下に進捗バーと「目標 1段58目 ・ あと ○」が出ます。届くとバーが緑になり、「段数登録して次へ」に緑の枠が付きます。段が変わっても同じ目標が使われます。</li>
-      <li><b>目標の段数（全体）</b>: オプションの「目標段数」を入れると、「現在 ○ 段目」の横に「/ 目標 ○段」が出ます。その段数まで登録すると「達成」になります。</li>
-      <li><b>途中の段から始める</b>: オプションの「現在の段の番号」を変更します。</li>
-      <li><b>まちがえたとき</b>: オプションの「直前の段の完了を取り消す」で、目数と段の番号が完了前に戻ります。</li>
-      <li><b>作品ごとに分ける</b>: タブの右端の「＋」でカウンターを追加し、タブをタップして切り替えます。名前の変更と削除はオプションからできます。「ログをすべて消去」と「カウンターを削除」は、2回押すと実行されます。</li>
-      <li><b>色を変える</b>: このページの一番下の「色の設定」で変更できます。</li>
-      <li><b>保存</b>: 操作のたびに、このブラウザの中へ自動で保存されます。別の端末やブラウザには引き継がれず、ブラウザのサイトデータを消すと記録も消えます。</li>
-    </ul>
+    <h2>記録カレンダー</h2>
+    <div class="calhead"><button class="calnav" id="calPrev" aria-label="前の月">‹</button><div class="caltitle" id="calTitle"></div><button class="calnav" id="calNext" aria-label="次の月">›</button></div>
+    <div class="seg2" role="group" aria-label="集計の対象"><button id="scOne" aria-pressed="true">この作品</button><button id="scAll" aria-pressed="false">すべて</button></div>
+    <div class="calgrid" id="calGrid"></div>
+    <p class="calnote">マスの数字は、その日に「○段目を記録」を押した回数（段数）です。マスをタップすると、その日の詳細が出ます。</p>
+    <div class="calsum" id="calSum"></div>
   </section>
+  <section class="card doc"><details><summary>使い方</summary><ul>
+      <li><b>目数を数える</b>: 左の「−」と右の「+」は1目ずつ動きます。1〜10のボタンは押した数だけ足します。11以上は、「数を入れて＋／−」の欄に数を入れてから「+」か「−」を押すと、その数だけ動きます（欄は、押すたびに空に戻ります。欄の右の「×」でも消せます）。</li>
+      <li><b>まとめて引く</b>: 「引く」を押すと、1〜10のボタンが引く動作になります（「−4」のように表示）。「足す」で戻ります。0より下にはなりません。</li>
+      <li><b>段を終える</b>: 「○段目を記録」を押すと、その段の目数がログに記録され、目数が0に戻り、現在の段が1つ進みます。</li>
+      <li><b>目標の目数（1段あたり）</b>: オプションの「目標目数」を入れると、目数の下に進捗バーと「目標 1段58目 ・ あと ○」が出ます。届くとバーが緑になり、「○段目を記録」に緑の枠が付きます。段が変わっても同じ目標が使われます。</li>
+      <li><b>目標の段数（全体）</b>: オプションの「目標段数」を入れると、「現在 ○ 段目」の横に「/ 目標 ○段」、その下に進捗バーと「37% ・ あと ○段」が出ます。割合（%）は、オプションで表示を切り替えられます（目標目数のバーにも付きます）。その段数まで登録すると「達成」になります。</li>
+      <li><b>応援コメント</b>: オプションの「応援コメントの頻度」で選びます。「○段目を記録」を押したときだけ、「あと ○段」の下に短い一文が出て、次に記録するまで残ります。「区切り」は、目標段数の25%・50%・75%に届いたとき、目標段数に届いたとき、100段ごとです（25〜75%と目標達成は、目標段数を入れているときだけ）。「10段ごと」などを選ぶと、区切りのほかに、その段ごとにも出ます。この「○段ごと」で出る文は、オプションの「標準の文を見る」で確認できます。「自分のコメント」に1行に1つ書くと、標準の文の代わりに、自分の文が使われます。</li>
+      <li><b>記録カレンダー</b>: 「○段目を記録」を押した日付ごとに、段数と目数を記録します。このページの下の「記録カレンダー」で、月ごとに確認できます。日付が付くのは、この更新以降の記録からです。「ログをすべて消去」や「カウンターを削除」をすると、その記録も消えます。</li>
+      <li><b>途中の段から始める</b>: オプションの「現在の段の番号」を変更します。</li>
+      <li><b>まちがえたとき</b>: オプションの「直前の段の記録を取り消す」で、目数と段の番号が完了前に戻ります。</li>
+      <li><b>作品ごとに分ける</b>: タブの右端の「＋」でカウンターを追加し、タブをタップして切り替えます。名前の変更と削除はオプションからできます。「ログをすべて消去」と「カウンターを削除」は、2回押すと実行されます。</li>
+      <li><b>カウンターごとの色テンプレート</b>: オプションの「このカウンターの色テンプレート」を選ぶと、その色に合わせて、タブの上の線、数字ボタン、オプションと「○段目を記録」のボタン、進捗バー、枠線、背景やカードの色合い、カレンダーが変わります。「足す」「引く」の＋／−の色は、意味を分けるために変わりません。「なし」にすると、色の設定の色に戻ります。</li>
+      <li><b>ダークモード</b>: 初期設定では、端末の表示設定に合わせます。オプションの「表示モード」で、ライトかダークに固定できます。</li>
+      <li><b>色を変える</b>: このページの一番下の「色の設定」で変更できます。ライト表示用とダーク表示用が、別々に保存されます。色テンプレートを適用しているカウンターでは、「メイン」と「記録ボタン」の色はテンプレートが優先されます（その欄は灰色になります）。</li>
+      <li><b>保存</b>: 操作のたびに、このブラウザの中へ自動で保存されます。別の端末やブラウザには引き継がれず、ブラウザのサイトデータを消すと記録も消えます。</li>
+    </ul></details></section>
   <section class="card doc">
-    <h2>色の設定</h2>
+    <h2 id="palTitle">色の設定</h2>
     <div class="chips">
       <span class="chip" style="background:var(--or);color:var(--on-or)">メイン</span>
-      <span class="chip" style="background:var(--or2);color:var(--on-or2)">完了</span>
-      <span class="chip" style="background:var(--ok);color:var(--on-ok)">加算</span>
-      <span class="chip" style="background:var(--ng);color:var(--on-ng)">減算</span>
+      <span class="chip" style="background:var(--or2);color:var(--on-or2)">記録</span>
+      <span class="chip" style="background:var(--ok);color:var(--on-ok)">足す</span>
+      <span class="chip" style="background:var(--ng);color:var(--on-ng)">引く</span>
     </div>
+    <div class="palnote" id="palNote" hidden><p class="hint" id="palNoteTx"></p><button class="reset" id="palNoColor">このカウンターの色テンプレートを「なし」にする</button></div>
     <div id="pal"></div>
     <button class="reset" id="resetC">色を初期設定に戻す</button>
   </section>
@@ -177,19 +247,37 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     {k:'bg',v:'--bg',l:'背景'},
     {k:'card',v:'--card',l:'カード'},
     {k:'ink',v:'--ink',l:'文字'},
-    {k:'or',v:'--or',l:'メイン（数字ボタン・タブの印）',on:1},
-    {k:'or2',v:'--or2',l:'「段を完了」ボタン',on:1},
-    {k:'ok',v:'--ok',l:'加算',on:1},
-    {k:'ng',v:'--ng',l:'減算',on:1}
+    {k:'or',v:'--or',l:'メイン（色テンプレートなしのときの色）',on:1},
+    {k:'or2',v:'--or2',l:'「記録」ボタン',on:1},
+    {k:'ok',v:'--ok',l:'足す',on:1},
+    {k:'ng',v:'--ng',l:'引く',on:1}
   ];
   var S=load(), mode='add', armed=null, custom=loadC(), root=document.documentElement;
+  var baseCol={};
+  var cal={y:new Date().getFullYear(),m:new Date().getMonth(),scope:'one',sel:''};
   function blank(n){return {id:Date.now()+Math.random(),name:'Work '+String(n).padStart(2,'0'),count:0,row:1,log:[]};}
   function load(){
-    try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.counters&&o.counters.length){o.counters.forEach(function(c){var m=/^デフォルト (\d+)$/.exec(c.name); if(m) c.name='Work '+m[1];}); return o;}}}catch(e){}
-    return {counters:[blank(1)],active:0};
+    try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.counters&&o.counters.length){o.counters.forEach(function(c){var m=/^デフォルト (\d+)$/.exec(c.name); if(m) c.name='Work '+m[1];}); o.opt=Object.assign({pct:true,freq:'ms',custom:'',theme:'auto'},o.opt||{});
+      var OLDP=['{name}が、また1段ぶん進みました。','1段ずつ、ちゃんと進んでいます。','今日はここまで{today}段です。','肩や目が疲れたら、少し休んでください。','{r}段まで登録しました。','少しずつ、でも確実に増えています。'];
+      if(o.opt.custom===OLDP.join('\n')) o.opt.custom='';
+      var OLDP2=['{r}段、記録しました。','今日はこれで{today}段。','{name}、また1段のびました。','お、{r}段。','ここまで{r}段。','編んだ分だけ、{name}がのびています。'];
+      if(o.opt.custom===OLDP2.join('\n')) o.opt.custom='';
+      return o;}}}catch(e){}
+    return {counters:[blank(1)],active:0,opt:{pct:true,freq:'ms',custom:'',theme:'auto'}};
   }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-  function loadC(){try{var r=localStorage.getItem(CK); return r?JSON.parse(r):{};}catch(e){return {};}}
+  function effMode(){
+    var t=(S.opt&&S.opt.theme)||'auto'; if(t!=='auto') return t;
+    try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){return 'light';}
+  }
+  function loadC(){
+    try{
+      var r=localStorage.getItem(CK), o=r?JSON.parse(r):{};
+      if(o&&(o.light||o.dark)) return {light:o.light||{},dark:o.dark||{}};
+      var m={light:{},dark:{}}; m[effMode()]=o||{}; return m;
+    }catch(e){return {light:{},dark:{}};}
+  }
+  function cc(){return custom[effMode()];}
   function saveC(){try{localStorage.setItem(CK,JSON.stringify(custom));}catch(e){}}
   function cur(){return S.counters[S.active];}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -200,30 +288,113 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     return .2126*f(parseInt(h.slice(1,3),16))+.7152*f(parseInt(h.slice(3,5),16))+.0722*f(parseInt(h.slice(5,7),16));
   }
   function applyColors(){
+    var t=S.opt&&S.opt.theme;
+    if(t==='light'||t==='dark') root.setAttribute('data-theme',t); else root.removeAttribute('data-theme');
+    var cm=cc();
     PAL.forEach(function(p){
-      var c=custom[p.k];
+      var c=cm[p.k];
       if(c){root.style.setProperty(p.v,c); if(p.on) root.style.setProperty('--on-'+p.k,lum(c)>.55?'#1f2937':'#fff');}
       else{root.style.removeProperty(p.v); if(p.on) root.style.removeProperty('--on-'+p.k);}
     });
+    var cs=getComputedStyle(root);
+    baseCol={bg:cs.getPropertyValue('--bg').trim(),card:cs.getPropertyValue('--card').trim(),or2:cs.getPropertyValue('--or2').trim()};
+    var co=cur()&&cur().color, HEX=/^#[0-9a-f]{6}$/i;
+    if(HEX.test(co||'')){
+      root.style.setProperty('--acc',co); root.style.setProperty('--on-acc',lum(co)>.55?'#1f2937':'#fff');
+      var d2=mixHex(co,'#000000',effMode()==='dark'?.85:.62);
+      root.style.setProperty('--or2',d2); root.style.setProperty('--on-or2',lum(d2)>.55?'#1f2937':'#fff');
+      if(HEX.test(baseCol.bg)) root.style.setProperty('--bg',mixHex(co,baseCol.bg,.12));
+      if(HEX.test(baseCol.card)) root.style.setProperty('--card',mixHex(co,baseCol.card,.06));
+    }else{root.style.removeProperty('--acc'); root.style.removeProperty('--on-acc');}
   }
   function buildPal(){
-    var cs=getComputedStyle(root);
+    var cs=getComputedStyle(root); $('palTitle').textContent='色の設定（'+(effMode()==='dark'?'ダーク':'ライト')+'表示用）';
     $('pal').innerHTML=PAL.map(function(p){
-      var v=custom[p.k]||cs.getPropertyValue(p.v).trim();
+      var v=cc()[p.k]||baseCol[p.k]||cs.getPropertyValue(p.v).trim();
       if(!/^#[0-9a-f]{6}$/i.test(v)) v='#000000';
       return '<label class="pr"><span>'+p.l+'</span><input type="color" data-k="'+p.k+'" value="'+v+'"></label>';
     }).join('');
   }
   $('pal').addEventListener('input',function(e){
     var k=e.target.dataset.k; if(!k) return;
-    custom[k]=e.target.value; applyColors(); saveC();
+    cc()[k]=e.target.value; applyColors(); saveC();
   });
-  $('resetC').onclick=function(){custom={}; saveC(); applyColors(); buildPal();};
+  $('resetC').onclick=function(){custom[effMode()]={}; saveC(); applyColors(); buildPal(); syncPal();};
 
+  function mixHex(a,b,t){
+    function h(x){return [parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)];}
+    var x=h(a), y=h(b);
+    return '#'+[0,1,2].map(function(i){return ('0'+Math.round(x[i]*t+y[i]*(1-t)).toString(16)).slice(-2);}).join('');
+  }
+  function pad(n){return String(n).padStart(2,'0');}
+  function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  var POOL=['{r}段到達！','今日の記録：{today}段','適度にストレッチをしましょう','順調ですね','疲れたら休憩も大事ですよ','いいペースです','定期的に目を休めましょう'];
+  function makeMsg(c,r,today){
+    var f=S.opt.freq; if(f==='off') return '';
+    var g=c.rowGoal||0;
+    if(g&&r===g) return '目標の'+g+'段まで編み終わりました。';
+    if(g){
+      var b=(r-1)/g*100, a=r/g*100, T=[[25,'全体の4分の1'],[50,'全体の半分'],[75,'全体の4分の3']];
+      for(var i=T.length-1;i>=0;i--) if(b<T[i][0]&&a>=T[i][0]) return T[i][1]+'まで来ました。';
+    }
+    if(r%100===0) return r+'段目まで記録しました。';
+    var n=parseInt(f,10);
+    if(n&&r%n===0){
+      var tn=c.log.filter(function(l){return l.date===today;}).length;
+      var lines=S.opt.custom.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+      var pool=lines.length?lines:POOL, t, k=0;
+      do{t=pool[Math.floor(Math.random()*pool.length)]; k++;}while(pool.length>1&&t===c.lastTpl&&k<6);
+      c.lastTpl=t;
+      return t.replace(/\{name\}/g,c.name).replace(/\{today\}/g,tn).replace(/\{r\}/g,r);
+    }
+    return '';
+  }
+  var KG='区切りは、目標段数の25%・50%・75%に届いたとき、目標段数に届いたとき、100段ごとです（25%〜75%と目標達成は、目標段数を入れているときだけ）。';
+  function freqHint(f){return f==='off'?'応援コメントは出ません。':f==='ms'?'区切りのときだけ出ます。'+KG:(f==='1'?'1段記録するたびに出ます。':f+'段ごとに出ます。')+'区切りのときにも出ます。'+KG;}
+  function renderCal(){
+    var logs=cal.scope==='all'?S.counters.reduce(function(a,c){return a.concat(c.log);},[]):cur().log;
+    var by={}, undated=0;
+    logs.forEach(function(l){
+      if(!l.date){undated++; return;}
+      var o=by[l.date]||(by[l.date]={rows:0,st:0}); o.rows++; o.st+=l.total;
+    });
+    var dim=new Date(cal.y,cal.m+1,0).getDate(), lead=new Date(cal.y,cal.m,1).getDay();
+    var pre=cal.y+'-'+pad(cal.m+1)+'-', mx=0, mrows=0, mst=0, mdays=0, d, o;
+    for(d=1;d<=dim;d++){o=by[pre+pad(d)]; if(o){mx=Math.max(mx,o.rows); mrows+=o.rows; mst+=o.st; mdays++;}}
+    var tod=ymd(new Date()), h='';
+    ['日','月','火','水','木','金','土'].forEach(function(w){h+='<div class="wd">'+w+'</div>';});
+    for(var i=0;i<lead;i++) h+='<span></span>';
+    for(d=1;d<=dim;d++){
+      var key=pre+pad(d), st=''; o=by[key];
+      if(o) st=' style="background:color-mix(in srgb,var(--acc) '+(18+Math.round(o.rows/mx*42))+'%,var(--card))"';
+      h+='<button class="day'+(key===tod?' today':'')+(key===cal.sel?' sel':'')+'" data-d="'+key+'"'+st+'><span>'+d+'</span><b>'+(o?o.rows:'')+'</b></button>';
+    }
+    $('calGrid').innerHTML=h;
+    $('calTitle').textContent=cal.y+'年'+(cal.m+1)+'月';
+    $('scOne').setAttribute('aria-pressed',String(cal.scope==='one'));
+    $('scAll').setAttribute('aria-pressed',String(cal.scope==='all'));
+    var t=(cal.m+1)+'月の合計: '+(mdays?mrows+'段・'+mst+'目・'+mdays+'日':'記録なし');
+    if(cal.sel){var p=cal.sel.split('-'); t+='<br>'+(+p[1])+'月'+(+p[2])+'日: '+(by[cal.sel]?by[cal.sel].rows+'段・'+by[cal.sel].st+'目':'記録なし');}
+    if(undated) t+='<br>日付のない記録 '+undated+'段は含まれません';
+    $('calSum').innerHTML=t;
+  }
+  function syncPal(){
+    var c=cur(), has=/^#[0-9a-f]{6}$/i.test(c.color||'');
+    $('palNote').hidden=!has;
+    if(has) $('palNoteTx').textContent='「'+c.name+'」は色テンプレートが適用されているため、「メイン」と「記録ボタン」の色は、このカウンターでは反映されません（灰色の欄）。背景とカードは、テンプレートの色を少し混ぜた色になります。';
+    ['or','or2'].forEach(function(k){var i=document.querySelector('#pal input[data-k="'+k+'"]'); if(i) i.disabled=has;});
+  }
+  var SW=['#3a6ea5','#23907f','#c2557a','#c27a12','#7a5bbf','#5b6770'];
+  function renderSw(c){
+    var v=/^#[0-9a-f]{6}$/i.test(c.color||'')?c.color:'';
+    $('sws').innerHTML=SW.map(function(x){return '<button class="sw" data-c="'+x+'" style="background:'+x+'" aria-pressed="'+(v===x)+'" aria-label="色 '+x+'"></button>';}).join('')+
+      '<input type="color" id="tabColor" value="'+(v||'#3a6ea5')+'" aria-label="好きな色"><button id="tabColorReset">なし</button>';
+  }
   function render(){
+    applyColors();
     var c=cur(), sub=mode==='sub';
     $('tabs').innerHTML=S.counters.map(function(x,i){
-      return '<button class="tab" role="tab" aria-selected="'+(i===S.active)+'" data-i="'+i+'">'+esc(x.name)+'</button>';
+      return '<button class="tab" role="tab" aria-selected="'+(i===S.active)+'" data-i="'+i+'"'+(/^#[0-9a-f]{6}$/i.test(x.color||'')?' style="--tc:'+x.color+'"':'')+'>'+esc(x.name)+'</button>';
     }).join('')+'<button class="tab add" data-add="1" aria-label="カウンターを追加">＋</button>';
     var at=$('tabs').querySelector('[aria-selected="true"]');
     if(at){var tb=$('tabs'); if(at.offsetLeft<tb.scrollLeft||at.offsetLeft+at.offsetWidth>tb.scrollLeft+tb.clientWidth) tb.scrollLeft=at.offsetLeft-8;}
@@ -233,13 +404,14 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     $('steps').innerHTML=STEPS.map(function(n){
       return '<button data-n="'+n+'" aria-label="'+n+'目'+(sub?'減らす':'増やす')+'">'+(sub?'−':'')+n+'</button>';
     }).join('');
-    $('amtGo').className='go'+(sub?' s':'');
     var t=String(c.count);
     $('num').textContent=t;
     $('num').style.fontSize=t.length>=4?'44px':t.length===3?'58px':'68px';
     $('rowNow').textContent=c.row;
+    $('done').textContent=c.row+'段目を記録';
     var tg=c.target||0;
-    $('prog').hidden=!tg;
+    $('sprog').hidden=!tg;
+    $('spct').textContent=tg&&S.opt.pct?Math.min(100,Math.round(c.count/tg*100))+'%':'';
     if(tg){$('progI').style.width=Math.min(100,c.count/tg*100)+'%'; $('progI').style.background=c.count>tg?'var(--ng)':c.count===tg?'var(--ok)':'';}
     $('cap').textContent=tg?('目標 1段'+tg+'目 ・ '+(c.count<tg?'あと '+(tg-c.count):c.count===tg?'達成':'超過 +'+(c.count-tg))):'';
     $('done').classList.toggle('ready',!!tg&&c.count>=tg);
@@ -248,6 +420,21 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     $('rowGoal').hidden=!rg;
     $('rowGoal').textContent=rg?(c.row>rg?'目標 '+rg+'段 達成':'/ 目標 '+rg+'段'):'';
     if(document.activeElement!==$('goalIn')) $('goalIn').value=rg||'';
+    $('pctChk').checked=!!S.opt.pct;
+    $('freqSel').value=S.opt.freq; $('themeSel').value=S.opt.theme||'auto'; $('freqHint').textContent=freqHint(S.opt.freq);
+    if(document.activeElement!==$('cmtIn')) $('cmtIn').value=S.opt.custom;
+    $('rprog').hidden=!rg;
+    if(rg){
+      var dn=Math.max(0,Math.min(rg,c.row-1));
+      $('rprogI').style.width=(dn/rg*100)+'%';
+      $('rprogI').style.background=c.row>rg?'var(--ok)':'';
+      $('rpct').textContent=(S.opt.pct?Math.round(dn/rg*100)+'% ・ ':'')+(c.row>rg?'達成':'あと '+(rg-c.row+1)+'段');
+    }
+    $('cmt').textContent=c.msg||'';
+    $('cmt').hidden=!(c.msg&&S.opt.freq!=='off');
+    renderCal();
+    if(!(document.activeElement&&document.activeElement.id==='tabColor')) renderSw(c);
+    syncPal();
     if(document.activeElement!==$('nameIn')) $('nameIn').value=c.name;
     if(document.activeElement!==$('rowIn')) $('rowIn').value=c.row;
     var total=c.log.reduce(function(a,l){return a+l.total;},0);
@@ -280,16 +467,22 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
   $('mAdd').onclick=function(){mode='add'; render();};
   $('mSub').onclick=function(){mode='sub'; render();};
   $('steps').addEventListener('click',function(e){var b=e.target.closest('button'); if(b) change(signed(+b.dataset.n));});
-  $('plus').onclick=function(){change(1);};
-  $('minus').onclick=function(){change(-1);};
-  function go(){
-    var v=parseInt($('amt').value,10);
-    if(v>=1){$('amt').value=''; change(signed(v));}
+  $('plus').onclick=function(){var n=amt(); if(n) $('amt').value=''; change(n||1); syncAmt();};
+  $('minus').onclick=function(){var n=amt(); if(n) $('amt').value=''; change(-(n||1)); syncAmt();};
+  function amt(){var v=parseInt($('amt').value,10); return v>=1?v:0;}
+  function syncAmt(){
+    var n=amt();
+    $('plus').textContent=n?'+'+n:'+'; $('minus').textContent=n?'−'+n:'−';
+    $('plus').classList.toggle('amt',!!n); $('minus').classList.toggle('amt',!!n);
+    $('amtClr').hidden=!$('amt').value; $('plus').setAttribute('aria-label',(n||1)+'目足す'); $('minus').setAttribute('aria-label',(n||1)+'目引く');
   }
-  $('amtGo').onclick=go;
-  $('amt').addEventListener('keydown',function(e){if(e.key==='Enter') go();});
+  $('amt').addEventListener('input',syncAmt);
+  $('amtClr').onclick=function(){$('amt').value=''; syncAmt();};
   $('done').onclick=function(){
-    var c=cur(); c.log.push({row:c.row,total:c.count}); c.row++; c.count=0; armed=null; render();
+    var c=cur(), r=c.row, today=ymd(new Date());
+    c.log.push({row:r,total:c.count,date:today});
+    c.msg=makeMsg(c,r,today);
+    c.row++; c.count=0; armed=null; render();
   };
   $('optBtn').onclick=function(){$('sheet').hidden=false; $('optBtn').setAttribute('aria-expanded','true'); $('sheetX').focus();};
   function closeSheet(){$('sheet').hidden=true; $('optBtn').setAttribute('aria-expanded','false');}
@@ -299,11 +492,11 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
   $('rowIn').onchange=function(){var v=parseInt(this.value,10); if(v>=1){cur().row=v;} render();};
   $('tgtIn').onchange=function(){var v=parseInt(this.value,10); cur().target=v>=1?v:0; render();};
   $('goalIn').onchange=function(){var v=parseInt(this.value,10); cur().rowGoal=v>=1?v:0; render();};
-  $('undoRow').onclick=function(){var c=cur(); var l=c.log.pop(); if(l){c.row=l.row; c.count=l.total;} armed=null; render();};
+  $('undoRow').onclick=function(){var c=cur(); var l=c.log.pop(); if(l){c.row=l.row; c.count=l.total;} c.msg=''; armed=null; render();};
   $('zero').onclick=function(){cur().count=0; armed=null; render();};
   $('clearLog').onclick=function(){
     if(armed!=='clearLog'){armed='clearLog'; render(); return;}
-    var c=cur(); c.log=[]; c.row=1; c.count=0; armed=null; render(); closeSheet();
+    var c=cur(); c.log=[]; c.row=1; c.count=0; c.msg=''; armed=null; render(); closeSheet();
   };
   $('delCounter').onclick=function(){
     if(armed!=='delCounter'){armed='delCounter'; render(); return;}
@@ -311,6 +504,25 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     if(!S.counters.length) S.counters.push(blank(1));
     S.active=Math.max(0,Math.min(S.active,S.counters.length-1)); armed=null; render(); closeSheet();
   };
+  $('sws').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; var c=cur();
+    if(b.id==='tabColorReset') delete c.color; else if(b.dataset.c) c.color=b.dataset.c; else return;
+    render();
+  });
+  $('sws').addEventListener('input',function(e){if(e.target.id==='tabColor'){cur().color=e.target.value; render();}});
+  $('pctChk').onchange=function(){S.opt.pct=this.checked; render();};
+  $('themeSel').onchange=function(){S.opt.theme=this.value; applyColors(); buildPal(); render();};
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){applyColors(); buildPal(); syncPal();});}catch(e){}
+  $('freqSel').onchange=function(){S.opt.freq=this.value; if(this.value==='off') S.counters.forEach(function(c){c.msg='';}); render();};
+  $('cmtIn').oninput=function(){S.opt.custom=this.value; save();};
+  $('calPrev').onclick=function(){cal.m--; if(cal.m<0){cal.m=11; cal.y--;} cal.sel=''; renderCal();};
+  $('calNext').onclick=function(){cal.m++; if(cal.m>11){cal.m=0; cal.y++;} cal.sel=''; renderCal();};
+  $('scOne').onclick=function(){cal.scope='one'; renderCal();};
+  $('scAll').onclick=function(){cal.scope='all'; renderCal();};
+  $('calGrid').addEventListener('click',function(e){var b=e.target.closest('.day'); if(!b) return; cal.sel=cal.sel===b.dataset.d?'':b.dataset.d; renderCal();});
+  $('stdList').innerHTML=POOL.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+  $('stdFill').onclick=function(){S.opt.custom=POOL.join('\n'); render();};
+  $('palNoColor').onclick=function(){delete cur().color; render();};
   applyColors(); buildPal(); render();
 })();
 </script>
