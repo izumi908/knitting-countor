@@ -3,71 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>編み物カウンター</title>
+<title>Knitting Counter</title>
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
 <style>
-:root{--bg:#e4ebf3;--card:#f6f9fc;--ink:#14213d;--or:#3a6ea5;--or2:#2d3a8c;--ok:#23907f;--ng:#d64545;--wh:#fff;
---on-or:#fff;--on-or2:#fff;--on-ok:#fff;--on-ng:#fff;--acc:var(--or);--on-acc:var(--on-or);
---sub:color-mix(in srgb,var(--ink) 72%,var(--card));--line:color-mix(in srgb,var(--acc) 40%,var(--card));
+:root{--bg:#eef5fb;--card:#fbfdff;--ink:#3d4f66;--or:#4a85c8;--or2:#4b69b6;--ok:#2f9484;--ng:#d4605a;--wh:#ffffff;
+--font:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;--on-or:#fff;--on-or2:#fff;--on-ok:#fff;--on-ng:#fff;--acc:var(--or);--on-acc:var(--on-or);
+--sub:color-mix(in srgb,var(--ink) 72%,var(--card));--stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg stroke='%234a85c8' stroke-opacity='.14' stroke-width='1.6' fill='none'%3E%3Cpath d='M0 24H48' stroke-dasharray='6 6'/%3E%3Cpath d='M24 0V48' stroke-dasharray='6 6' stroke-dashoffset='6'/%3E%3C/g%3E%3C/svg%3E");--line:color-mix(in srgb,var(--acc) 40%,var(--card));
 color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#18222f;--ink:#e6edf5;--or:#5b8fd0;--or2:#5468d6;--ok:#2aa592;--ng:#ee7468;--wh:#223042;--on-or:#0f1620;--on-ok:#08201b;--on-ng:#2a0c09;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1620;--card:#18222f;--ink:#e6edf5;--or:#5b8fd0;--or2:#5468d6;--ok:#2aa592;--ng:#ee7468;--wh:#223042;--on-or:#0f1620;--on-ok:#08201b;--on-ng:#2a0c09;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#172230;--card:#1f2e40;--ink:#e8f0f8;--or:#7fb2ea;--or2:#4d74c9;--ok:#6cc9b5;--ng:#f0877d;--wh:#2a3b50;--on-or:#10202f;--on-ok:#0b2a24;--on-ng:#2e0e0b;--stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.6' fill='none'%3E%3Cpath d='M0 24H48' stroke-dasharray='6 6'/%3E%3Cpath d='M24 0V48' stroke-dasharray='6 6' stroke-dashoffset='6'/%3E%3C/g%3E%3C/svg%3E");color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#172230;--card:#1f2e40;--ink:#e8f0f8;--or:#7fb2ea;--or2:#4d74c9;--ok:#6cc9b5;--ng:#f0877d;--wh:#2a3b50;--on-or:#10202f;--on-ok:#0b2a24;--on-ng:#2e0e0b;--stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.6' fill='none'%3E%3Cpath d='M0 24H48' stroke-dasharray='6 6'/%3E%3Cpath d='M24 0V48' stroke-dasharray='6 6' stroke-dashoffset='6'/%3E%3C/g%3E%3C/svg%3E");color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;touch-action:manipulation}
-main{max-width:480px;margin:0 auto;height:100%;padding:8px 12px 10px;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg) var(--stitch);color:var(--ink);font:16px/1.4 var(--font);touch-action:manipulation}
+main{max-width:480px;margin:0 auto;min-height:100%;padding:8px 12px 10px;display:flex;flex-direction:column}
 .below{max-width:480px;margin:0 auto;padding:0 12px 28px}
 button,input{font:inherit;color:inherit}
-button{border:0;border-radius:10px;cursor:pointer;user-select:none;-webkit-user-select:none}
+button{border:0;border-radius:999px;cursor:pointer;user-select:none;-webkit-user-select:none}
 button:active{filter:brightness(.94)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tabs{flex:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 2px 0;margin-bottom:-2px;position:relative;z-index:1}
-.tab{flex:none;padding:7px 14px;font-size:14px;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:color-mix(in srgb,var(--card) 50%,var(--bg));color:var(--sub);border:2px solid var(--line);border-top-color:var(--tc,var(--line));border-bottom:0;border-radius:10px 10px 0 0}
-.tab[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:700;border-top:4px solid var(--tc,var(--acc));padding-top:5px;box-shadow:0 2px 0 var(--card)}
+.tab{flex:none;padding:6px 13px;font-size:15px;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:color-mix(in srgb,var(--card) 50%,var(--bg));color:var(--sub);border:2px solid var(--line);border-top-color:var(--tc,var(--line));border-bottom:0;border-radius:10px 10px 0 0}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:700;border-top:4px solid var(--tc,var(--acc));padding-top:4px;box-shadow:0 2px 0 var(--card)}
 .tab.add{background:transparent;border-style:dashed;color:var(--sub);font-size:18px;line-height:1}
-.card{flex:none;background:var(--card);border-radius:14px;padding:12px;margin-top:10px;border:2px solid var(--line);outline:2px dashed var(--line);outline-offset:-7px}
-.cnt{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center}
-.cnt button{height:70px;font-size:34px;font-weight:700;padding:0}
-.cnt button.amt{font-size:19px}
+.card{flex:none;background:var(--card);border-radius:14px;padding:10px;margin-top:8px;border:2px solid var(--line);outline:2px dashed var(--line);outline-offset:-7px}
+.cnt{display:grid;grid-template-columns:70px 1fr 70px;gap:8px;align-items:center}
+.cnt>button{position:relative;width:66px;height:66px;border-radius:50%;justify-self:center;font-size:34px;font-weight:700;padding:0}
+.cnt>button.amt{font-size:19px}
 .plus,.steps button,.go,.done,.opt{background:var(--k);box-shadow:0 4px 0 color-mix(in srgb,var(--k) 58%,#000)}
 .plus:active,.steps button:active,.go:active,.done:active,.opt:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--k) 58%,#000);filter:none}
 .plus{--k:var(--ok);color:var(--on-ok)}
 .minus,.steps.sub button{--k:var(--ng);background:var(--wh);border:2px solid var(--k);color:var(--k);box-shadow:0 4px 0 var(--k)}
 .minus:active,.steps.sub button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--k);filter:none}
 .show{text-align:center;min-width:0}
-.num{font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-.prog{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.num{display:flex;justify-content:center;align-items:flex-end;gap:.06em;line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums}
+.num .u{font-size:.24em;font-weight:700;color:var(--sub);margin-bottom:.3em}
+.prog{position:relative;flex:1;height:8px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),var(--card) calc(10% - 1.5px) 10%);pointer-events:none}
 .progrow{display:flex;align-items:center;gap:6px;margin:3px 4px 0}
 .progrow[hidden]{display:none}
 .pct{font-size:11px;line-height:1.2;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
-.rrow{margin:8px 2px 0}
+.rrow{margin:6px 2px 0}
 .rrow .prog i{background:var(--or2)}
 .cmt{font-size:12px;color:var(--sub);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmt[hidden]{display:none}
 .prog[hidden]{display:none}
 .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
-.cap{color:var(--sub);font-weight:700;font-size:12px;margin-top:2px}
-.cap:empty{display:none}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;margin-top:12px}
-.steps button{--k:var(--acc);height:42px;color:var(--on-acc);font-size:17px;font-weight:700;padding:0}
-.free{display:flex;gap:6px;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 6px;margin-top:6px}
+.steps button{--k:var(--acc);position:relative;width:56px;height:56px;border-radius:50%;justify-self:center;color:var(--on-acc);font-size:23px;font-weight:700;padding:0}
+.free{display:flex;gap:6px;margin-top:8px}
 .seg{flex:none;display:flex;gap:4px}
-.seg button{width:52px;height:42px;padding:0;background:transparent;border:2px solid var(--line);color:var(--sub);font-weight:700;font-size:14px}
+.seg button{width:54px;height:44px;padding:0;background:transparent;border:2px solid var(--line);color:var(--sub);font-weight:700;font-size:15px}
 .seg button[aria-pressed="true"].a{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
 .seg button[aria-pressed="true"].s{background:var(--ng);border-color:var(--ng);color:var(--on-ng)}
-.free input{flex:1;min-width:0;height:42px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:var(--wh)}
+.free input{flex:1;min-width:0;height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--wh)}
 .go{--k:var(--ok);flex:none;width:56px;height:42px;padding:0;color:var(--on-ok);font-weight:700}
 .go.s{--k:var(--ng);color:var(--on-ng)}
-.logcard{flex:1;min-height:170px;display:flex;flex-direction:column}
+.logcard{flex:none;display:flex;flex-direction:column}
 .head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .now{display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0}
 .now .k{font-size:15px;font-weight:700;color:var(--sub)}
-.now .big{font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.opt{--k:var(--acc);color:var(--on-acc);flex:none;padding:8px 14px;font-size:13px;font-weight:700}
-.done{--k:var(--or2);flex:none;width:100%;margin-top:10px;height:50px;color:var(--on-or2);font-weight:700;font-size:17px}
+.now .big{font-size:32px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.opt{--k:var(--acc);position:relative;color:var(--on-acc);flex:none;padding:8px 14px;font-size:13px;font-weight:700}
+.done{--k:var(--or2);flex:none;width:100%;margin-top:8px;height:50px;color:var(--on-or2);font-weight:700;font-size:18px}
 .done.ready{outline:3px solid var(--ok);outline-offset:3px}
-.scroll{flex:1;min-height:0;overflow-y:auto;margin-top:10px}
+.scroll{flex:none;min-height:154px;max-height:240px;overflow-y:auto;margin-top:4px}
 .opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .opts label:not(.chk){grid-template-columns:minmax(0,1fr)}
 .opts select,.opts textarea{width:100%;min-width:0;max-width:100%}
@@ -84,6 +88,8 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
 .empty{color:var(--sub);text-align:center;margin:14px 0 4px}
 .sum{color:var(--sub);font-size:13px;text-align:right;padding:4px 2px}
 .doc h2{margin:0 0 8px;font-size:16px}
+.doc h3{margin:14px 0 4px;font-size:14px;color:var(--acc-t)}
+.doc details>h3:first-of-type{margin-top:8px}
 .doc ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--sub)}
 .doc li{margin:6px 0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
@@ -106,13 +112,13 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
 .opts textarea{resize:vertical;min-height:72px}
 .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .caltitle{font-weight:700}
-.calnav{width:40px;height:34px;background:var(--wh);border:2px solid var(--line);font-size:18px;line-height:1;padding:0}
+.calnav{width:48px;height:42px;background:var(--wh);border:2px solid var(--line);font-size:18px;line-height:1;padding:0}
 .seg2{display:flex;gap:4px;margin:6px 0}
-.seg2 button{padding:6px 12px;border:2px solid var(--line);background:transparent;color:var(--sub);font-size:13px;font-weight:700}
+.seg2 button{padding:10px 16px;border:2px solid var(--line);background:transparent;color:var(--sub);font-size:13px;font-weight:700}
 .seg2 button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
 .wd{text-align:center;font-size:11px;color:var(--sub)}
-.day{height:44px;padding:0;border:2px solid var(--line);background:transparent;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.2;color:var(--sub)}
+.day{height:46px;padding:0;border:2px solid var(--line);background:transparent;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.2;color:var(--sub)}
 .day b{font-size:14px;color:var(--ink);min-height:1.2em}
 .day.today{border-color:var(--or2)}
 .day.sel{outline:2px solid var(--ink);outline-offset:1px}
@@ -126,7 +132,7 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
 .opts .sws button#tabColorReset{padding:5px 10px;font-size:13px}
 .amtwrap{position:relative;flex:1;min-width:0}
 .amtwrap input{width:100%;padding-right:42px}
-#amtClr{position:absolute;right:5px;top:5px;width:32px;height:32px;padding:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:18px;line-height:1}
+#amtClr{position:absolute;right:6px;top:6px;width:32px;height:32px;padding:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:18px;line-height:1}
 .opts .grp{margin:8px 0 0;padding-top:12px;border-top:2px solid var(--line);font-size:14px;color:var(--ink)}
 .opts .grp:first-child{margin-top:0;padding-top:0;border-top:0}
 .hint{margin:0;font-size:12px;line-height:1.5;color:var(--sub)}
@@ -140,10 +146,104 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
 .doc details ul{margin-top:8px}
 .pr input:disabled{opacity:.35;cursor:not-allowed}
 .palnote{margin-bottom:8px}
+.lgh{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;background:var(--card);font-size:13px;color:var(--sub);padding:4px 2px;border-bottom:2px solid var(--line)}
+.lgh span:first-child{text-align:right}
+.lg{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:baseline;padding:6px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lg .r{text-align:right;font-size:21px;font-weight:700}
+.lg .m{text-align:left;font-size:21px;font-weight:700}
+.lg small{font-size:13px;font-weight:400;color:var(--sub);margin-left:2px}
+.hbtns{display:flex;gap:8px;flex:none}
+.opt.ico{width:42px;padding:0;display:grid;place-items:center}
+.opts .act{--k:var(--acc);background:var(--k);color:var(--on-acc);border:0;box-shadow:0 4px 0 color-mix(in srgb,var(--k) 58%,#000)}
+.opts .act:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--k) 58%,#000);filter:none}
+.note{margin:0;font-size:12px;line-height:1.7;color:var(--sub);border:2px dashed var(--line);border-radius:10px;padding:8px 10px}
+.lnk{background:none;border:0;border-radius:6px;padding:6px 4px;margin:-6px -4px;font-size:11px;line-height:1.2;color:var(--acc);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.lnk[hidden],.pct[hidden]{display:none}
+.plus::after,.minus::after{content:"";position:absolute;inset:-6px}
+.steps button::after{content:"";position:absolute;inset:-3px -1px}
+#amtClr::after,.opt::after{content:"";position:absolute;inset:-6px}
+
+/* シンプル＆キュート：色はすべて --acc 系で統一（緑・赤は状態表示だけ） */
+:root{--acc-t:color-mix(in srgb,var(--acc) 72%,var(--ink));--tint:color-mix(in srgb,var(--acc) 11%,var(--card));--tint2:color-mix(in srgb,var(--acc) 22%,var(--card));--rad:14px}
+:focus-visible{outline:3px solid var(--acc-t)}
+button{border-radius:var(--rad)}
+.card{border:1.5px solid var(--line);outline:0;border-radius:20px;box-shadow:0 3px 0 var(--tint2)}
+.tab{border-radius:14px 14px 0 0;font-weight:500;border-left-width:1.5px;border-right-width:1.5px;border-top-width:1.5px}
+.card.first{border-top-left-radius:0}
+.tab.add{color:var(--acc-t)}
+/* カウンター本体 */
+.cnt>button{width:58px;height:58px;border-radius:18px;box-shadow:none;font-size:32px;font-weight:700}
+.cnt>button.amt{font-size:17px}
+.cnt>.plus{background:var(--acc);color:var(--on-acc);border:0}
+.cnt>.minus{background:var(--tint);color:var(--acc-t);border:2px solid var(--acc)}
+.steps button{width:100%;height:48px;border-radius:14px;background:var(--tint);color:var(--acc-t);border:1.5px solid var(--line);box-shadow:none;font-size:20px;font-weight:700}
+.steps.sub button{background:var(--card);color:var(--acc-t);border:1.5px dashed var(--acc);box-shadow:none}
+.cnt>button:active,.steps button:active,.steps.sub button:active,.go:active,.done:active,.opt:active,.opts .act:active{transform:scale(.96);box-shadow:none;filter:brightness(.95)}
+.seg button{border:1.5px solid var(--line);border-radius:14px}
+.seg button[aria-pressed="true"].a{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.seg button[aria-pressed="true"].s{background:var(--or2);border-color:var(--or2);color:var(--on-or2)}
+.free input,.opts input,.opts select,.opts textarea{border:1.5px solid var(--line)}
+#amtClr{background:var(--tint2);color:var(--acc-t)}
+/* ボタン類 */
+.opt,.go{background:var(--tint);color:var(--acc-t);border:1.5px solid var(--line);border-radius:14px;box-shadow:none}
+.go.s{color:var(--acc-t)}
+.done{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--or2);color:var(--on-or2);border-radius:16px;height:56px;font-size:19px;box-shadow:none}
+.done::before{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.opts button{border:1.5px solid var(--line);border-radius:14px}
+.opts .act{box-shadow:none;border-radius:14px}
+.sheet-panel{border:1.5px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}
+.sheet-x,.calnav{background:var(--tint);color:var(--acc-t);border:1.5px solid var(--line)}
+.seg2 button{border:1.5px solid var(--line);border-radius:14px}
+.reset{border:1.5px solid var(--line);border-radius:14px}
+.opts .chk input{accent-color:var(--acc)}
+.opts label[hidden]{display:none}
+.top{display:flex;align-items:center;gap:8px;padding:2px 4px 6px;color:var(--acc-t)}
+.top .logo{flex:none;width:26px;height:26px}
+.top h1{margin:0;font-size:21px;font-weight:900;letter-spacing:.02em;line-height:1.2;white-space:nowrap}
+.opts .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts .btnrow button{height:46px;padding:0 8px;background:var(--tint);border:0;color:var(--acc-t);font-weight:700}
+.opts .sep{width:100%;margin:4px 0;border:0;border-top:1.5px dashed var(--line)}
+.opts .danger{background:transparent}
+.lnk{color:var(--acc-t)}
+/* 進捗バー */
+.progrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:4px;margin:5px 4px 0}
+.progrow .prog{grid-column:1 / -1;width:100%;height:10px}
+.progrow .pct,.progrow .lnk{grid-column:1 / -1;justify-self:end}
+.progrow .pct{font-size:12px}
+.progrow .lnk{margin:0;padding:2px 0}
+.prog{border-radius:999px;background:var(--tint2)}
+.prog i{border-radius:999px}
+.rrow{margin:6px 2px 0}
+/* ログ・カレンダー */
+.lg{display:flex;align-items:center;justify-content:space-between;padding:6px 2px;border-bottom:1.5px dashed var(--line)}
+.lg .r{text-align:left;font-size:19px;font-weight:700;color:var(--acc-t);background:var(--tint);border-radius:999px;padding:2px 14px}
+.lg .r small{color:var(--acc-t)}
+.lg .m{text-align:right;font-size:23px;font-weight:700}
+.day{border:1.5px solid var(--line);border-radius:10px}
+.day.today{border:2px solid var(--or2)}
+.day.sel{background:var(--acc)!important;border-color:var(--acc);outline:0}
+.day.sel b,.day.sel span{color:var(--on-acc)}
+.calentries{display:grid;gap:4px;margin-top:8px}
+.calentry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;color:var(--sub)}
+.daybox{margin-top:10px;padding:12px 14px;border:1.5px solid var(--acc);border-radius:16px;background:var(--tint)}
+.daybox[hidden]{display:none}
+.dayh{font-size:17px;font-weight:700;color:var(--acc-t)}
+.dayt{margin-top:2px;font-size:15px;color:var(--sub)}
+.dayt b{font-size:30px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.dayn{margin-top:4px;color:var(--sub)}
+.dayd summary{margin-top:8px;padding:4px 0;font-size:14px;font-weight:700;color:var(--acc-t);cursor:pointer}
+.dayd .calentries{margin-top:6px}
+.dayshare{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:11px;background:var(--acc);color:var(--on-acc);border:0;font-size:15px;font-weight:700}
+.dayshare:active{transform:scale(.97);filter:brightness(.95)}
+.calentry strong{color:var(--ink);font-weight:500}
+.calentry span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+#palDetails{margin-top:4px}
+#palDetails>summary{cursor:pointer;color:var(--sub);font-size:13px;padding:5px 0}
 </style>
 </head>
 <body>
 <main>
+  <header class="top"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11.5" cy="11.5" r="8.5"/><path d="M4 8.5c4.5 2 10.5 2 15-.5M3.3 12.8c5 1.8 11 1.8 16.4-.6M5.4 17.2c3.8-1.8 8.4-2.4 12.8-1.2"/><path d="M17 18c1.8 1.6 3.8 1.8 4.8.2"/></svg><h1>Knitting Counter</h1></header>
   <div class="tabs" id="tabs" role="tablist" aria-label="カウンター"></div>
 
   <section class="card first">
@@ -151,8 +251,7 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
       <button class="minus" id="minus" aria-label="1目減らす">−</button>
       <div class="show">
         <div class="num" id="num" aria-live="polite">0</div>
-        <div class="progrow" id="sprog" hidden><div class="prog"><i id="progI"></i></div><span class="pct" id="spct"></span></div>
-        <div class="cap" id="cap"></div>
+        <div class="progrow" id="sprog"><div class="prog"><i id="progI"></i></div><span class="pct" id="spct"></span><button class="lnk" id="spSet">目標目数を設定</button></div>
       </div>
       <button class="plus" id="plus" aria-label="1目増やす">+</button>
     </div>
@@ -168,8 +267,8 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
   </section>
 
   <section class="card logcard">
-    <div class="head"><div class="now" aria-live="polite"><span class="k">現在</span><span class="big" id="rowNow">1</span><span class="k">段目</span><span class="goal" id="rowGoal" hidden></span></div><button class="opt" id="optBtn" aria-expanded="false">オプション</button></div>
-    <div class="progrow rrow" id="rprog" hidden><div class="prog"><i id="rprogI"></i></div><span class="pct" id="rpct"></span></div>
+    <div class="head"><div class="now" aria-live="polite"><span class="k">現在</span><span class="big" id="rowNow">1</span><span class="k">段目</span></div><div class="hbtns"><button class="opt ico" id="shareBtn" aria-label="進み具合を共有"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg></button><button class="opt" id="optBtn" aria-expanded="false">オプション</button></div></div>
+    <div class="progrow rrow" id="rprog"><div class="prog"><i id="rprogI"></i></div><span class="pct" id="rpct"></span><button class="lnk" id="rpSet">目標段数を設定</button></div>
     <div class="cmt" id="cmt" hidden></div>
     <button class="done" id="done">この段を記録</button>
     <div class="scroll">
@@ -185,21 +284,39 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     <h3 class="grp">このカウンターの設定</h3>
     <label>カウンター名<input id="nameIn" maxlength="30"></label>
     <div class="clr"><span>このカウンターの色テンプレート（ボタン・線・背景の色合いが変わります）</span><div class="sws" id="sws"></div></div>
-    <label>目標目数（1段あたり。空欄で未設定）<input id="tgtIn" type="number" inputmode="numeric" min="1"></label>
-    <label>目標段数（全体。空欄で未設定）<input id="goalIn" type="number" inputmode="numeric" min="1"></label>
+    <label id="tgtLab">目標目数（1段あたり。空欄で未設定）<input id="tgtIn" type="number" inputmode="numeric" min="1"></label>
+    <label id="goalLab">目標段数（全体。空欄で未設定）<input id="goalIn" type="number" inputmode="numeric" min="1"></label>
     <label>現在の段の番号（途中の段から始めるときに変更）<input id="rowIn" type="number" inputmode="numeric" min="1"></label>
-    <button id="undoRow">直前の段の記録を取り消す</button>
-    <button id="zero">この段の目数を0に戻す</button>
-    <button class="danger" id="clearLog">ログをすべて消去</button>
-    <button class="danger" id="delCounter">このカウンターを削除</button>
+    <div class="btnrow"><button id="undoRow">1段戻す</button>
+    <button id="zero">目数を0に</button></div>
+    <hr class="sep">
+    <button class="danger" id="clearLog">記録を消去（1段目からやり直す）</button>
+    <button class="danger" id="delCounter">カウンターを削除</button>
     <h3 class="grp">すべてのカウンター共通の設定</h3>
     <label>表示モード<select id="themeSel"><option value="auto">端末の設定に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
+    <label class="chk"><input type="checkbox" id="tgtChk">目標目数（1段あたり）を表示する</label>
+    <label class="chk"><input type="checkbox" id="goalChk">目標段数（全体）を表示する</label>
+    <p class="hint">オフにすると、メイン画面の目標表示と、「このカウンターの設定」の入力欄が隠れます。入力した目標の数は消えず、オンに戻すと元どおり出ます。</p>
     <label class="chk"><input type="checkbox" id="pctChk">進捗バーの右に割合（%）を表示</label>
     <label>応援コメントの頻度<select id="freqSel"><option value="off">出さない</option><option value="ms">区切りのときだけ</option><option value="10">10段ごと ＋ 区切り</option><option value="5">5段ごと ＋ 区切り</option><option value="1">毎段 ＋ 区切り</option></select></label>
     <p class="hint" id="freqHint"></p>
-    <label>自分のコメント（空欄なら標準の文）<textarea id="cmtIn" rows="3" maxlength="400"></textarea></label>
-    <details class="std"><summary>標準の文を見る</summary><ul id="stdList"></ul><button id="stdFill">標準の文を入力欄に入れて、編集する</button><p class="hint">「10段ごと」などの頻度のときに出る文です。入力欄には、1行に1つ書きます。{name}はカウンター名、{today}は今日記録した段数、{r}は記録した段数に置き換わります。</p></details>
+    <label>自分のコメント<textarea id="cmtIn" rows="3" maxlength="400" placeholder="空欄のときは、定型文が出ます（1行に1つ書けます）"></textarea></label>
+    <details class="std"><summary>定型文を見る</summary><ul id="stdList"></ul><button id="stdFill">入力欄にコピーして書き換える</button><p class="hint">「10段ごと」などを選んだときに、この中からランダムに出ます。自分の文は、入力欄に1行に1つ書きます。{name}はカウンター名、{today}は今日記録した段数、{r}は記録した段数に置き換わります。</p></details>
   </div>
+  </div>
+</div>
+
+<div class="sheet" id="shareSheet" hidden role="dialog" aria-modal="true" aria-label="進み具合を共有">
+  <div class="sheet-bg" id="shareBg"></div>
+  <div class="sheet-panel">
+    <div class="sheet-head"><h2>進み具合を共有</h2><button class="sheet-x" id="shareX">閉じる</button></div>
+    <div class="opts">
+      <label>投稿する文（自由に書き換えられます）<textarea id="shareTx" rows="4" maxlength="500"></textarea></label>
+      <button class="act" id="shareNative">端末の共有メニューを開く</button>
+      <button class="act" id="shareToX">Xに投稿する</button>
+      <button id="shareCopy">文をコピーする</button>
+      <p class="hint" id="shareMsg"></p>
+    </div>
   </div>
 </div>
 
@@ -209,36 +326,85 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     <div class="calhead"><button class="calnav" id="calPrev" aria-label="前の月">‹</button><div class="caltitle" id="calTitle"></div><button class="calnav" id="calNext" aria-label="次の月">›</button></div>
     <div class="seg2" role="group" aria-label="集計の対象"><button id="scOne" aria-pressed="true">この作品</button><button id="scAll" aria-pressed="false">すべて</button></div>
     <div class="calgrid" id="calGrid"></div>
-    <p class="calnote">マスの数字は、その日に「○段目を記録」を押した回数（段数）です。マスをタップすると、その日の詳細が出ます。</p>
+    <div class="daybox" id="calDay" hidden></div>
+    <p class="calnote">日付の数字は、その日に「○段目を記録」を押した回数（段数）です。日付をタップすると、その日の合計段数と合計目数が表示されます。</p>
     <div class="calsum" id="calSum"></div>
   </section>
-  <section class="card doc"><details><summary>使い方</summary><ul>
-      <li><b>目数を数える</b>: 左の「−」と右の「+」は1目ずつ動きます。1〜10のボタンは押した数だけ足します。11以上は、「数を入れて＋／−」の欄に数を入れてから「+」か「−」を押すと、その数だけ動きます（欄は、押すたびに空に戻ります。欄の右の「×」でも消せます）。</li>
-      <li><b>まとめて引く</b>: 「引く」を押すと、1〜10のボタンが引く動作になります（「−4」のように表示）。「足す」で戻ります。0より下にはなりません。</li>
-      <li><b>段を終える</b>: 「○段目を記録」を押すと、その段の目数がログに記録され、目数が0に戻り、現在の段が1つ進みます。</li>
-      <li><b>目標の目数（1段あたり）</b>: オプションの「目標目数」を入れると、目数の下に進捗バーと「目標 1段58目 ・ あと ○」が出ます。届くとバーが緑になり、「○段目を記録」に緑の枠が付きます。段が変わっても同じ目標が使われます。</li>
-      <li><b>目標の段数（全体）</b>: オプションの「目標段数」を入れると、「現在 ○ 段目」の横に「/ 目標 ○段」、その下に進捗バーと「37% ・ あと ○段」が出ます。割合（%）は、オプションで表示を切り替えられます（目標目数のバーにも付きます）。その段数まで登録すると「達成」になります。</li>
-      <li><b>応援コメント</b>: オプションの「応援コメントの頻度」で選びます。「○段目を記録」を押したときだけ、「あと ○段」の下に短い一文が出て、次に記録するまで残ります。「区切り」は、目標段数の25%・50%・75%に届いたとき、目標段数に届いたとき、100段ごとです（25〜75%と目標達成は、目標段数を入れているときだけ）。「10段ごと」などを選ぶと、区切りのほかに、その段ごとにも出ます。この「○段ごと」で出る文は、オプションの「標準の文を見る」で確認できます。「自分のコメント」に1行に1つ書くと、標準の文の代わりに、自分の文が使われます。</li>
-      <li><b>記録カレンダー</b>: 「○段目を記録」を押した日付ごとに、段数と目数を記録します。このページの下の「記録カレンダー」で、月ごとに確認できます。日付が付くのは、この更新以降の記録からです。「ログをすべて消去」や「カウンターを削除」をすると、その記録も消えます。</li>
-      <li><b>途中の段から始める</b>: オプションの「現在の段の番号」を変更します。</li>
-      <li><b>まちがえたとき</b>: オプションの「直前の段の記録を取り消す」で、目数と段の番号が完了前に戻ります。</li>
-      <li><b>作品ごとに分ける</b>: タブの右端の「＋」でカウンターを追加し、タブをタップして切り替えます。名前の変更と削除はオプションからできます。「ログをすべて消去」と「カウンターを削除」は、2回押すと実行されます。</li>
-      <li><b>カウンターごとの色テンプレート</b>: オプションの「このカウンターの色テンプレート」を選ぶと、その色に合わせて、タブの上の線、数字ボタン、オプションと「○段目を記録」のボタン、進捗バー、枠線、背景やカードの色合い、カレンダーが変わります。「足す」「引く」の＋／−の色は、意味を分けるために変わりません。「なし」にすると、色の設定の色に戻ります。</li>
-      <li><b>ダークモード</b>: 初期設定では、端末の表示設定に合わせます。オプションの「表示モード」で、ライトかダークに固定できます。</li>
-      <li><b>色を変える</b>: このページの一番下の「色の設定」で変更できます。ライト表示用とダーク表示用が、別々に保存されます。色テンプレートを適用しているカウンターでは、「メイン」と「記録ボタン」の色はテンプレートが優先されます（その欄は灰色になります）。</li>
-      <li><b>保存</b>: 操作のたびに、このブラウザの中へ自動で保存されます。別の端末やブラウザには引き継がれず、ブラウザのサイトデータを消すと記録も消えます。</li>
-    </ul></details></section>
+  <section class="card doc"><details><summary>使い方</summary>
+    <h3>数える</h3>
+    <ul>
+      <li><b>1目ずつ</b>: 左右の大きな「−」「＋」は、押すたびに1目ずつ動きます。対応している端末では、押すと軽く振動します。</li>
+      <li><b>まとめて足す</b>: 1〜10のボタンは、押した数だけ足します。</li>
+      <li><b>好きな数だけ</b>: 「数を入れて＋／−」の欄に数字を入れて、「＋」か「−」を押すと、その数だけ動きます。押すたびに欄は空に戻ります。欄の右の「×」でも消せます。</li>
+      <li><b>引くとき</b>: 「引く」に切り替えると、1〜10のボタンが引くボタンになります（「−4」のように表示）。「足す」で戻ります。0より下にはなりません。</li>
+    </ul>
+    <h3>記録する</h3>
+    <ul>
+      <li><b>段を編み終えたら</b>: 「○段目を記録」を押します。その段の目数が記録されて、目数は0に戻り、次の段に進みます。</li>
+      <li><b>途中の段から始める</b>: オプションの「現在の段の番号」を変えます。</li>
+    </ul>
+    <h3>まちがえたとき</h3>
+    <ul>
+      <li><b>1段戻す</b>: 直前の記録を取り消して、目数も段の番号も、記録する前に戻します。</li>
+      <li><b>目数を0に</b>: いま数えている目数だけを0にします。記録は残ります。</li>
+      <li><b>記録を消去</b>: 記録をすべて消して、1段目・0目に戻します。</li>
+    </ul>
+    <p class="hint">この3つは、オプションにあります。「記録を消去」は、2回押すと実行されます。</p>
+    <h3>作品を分ける</h3>
+    <ul>
+      <li><b>カウンターを増やす</b>: タブの右端の「＋」で追加します。タブをタップして切り替えます。</li>
+      <li><b>名前を変える</b>: オプションの「カウンター名」を書き換えます。</li>
+      <li><b>カウンターを削除</b>: オプションの「このカウンターの設定」にあります。そのカウンターの記録も、すべて消えます。2回押すと実行されます。</li>
+    </ul>
+    <h3>目標</h3>
+    <ul>
+      <li><b>目標を入れる</b>: オプションの「目標目数」（1段あたり）と「目標段数」（全体）を入れると、進捗バーと「あと○」が出ます。どちらも、入れなくても使えます。</li>
+      <li><b>すぐ入力する</b>: 目標が空のときは、バーの右に「目標目数を設定」「目標段数を設定」が出ます。押すと、オプションの入力欄が開きます。</li>
+      <li><b>届いたとき</b>: 目標目数に届くと、バーが緑になり、「○段目を記録」に緑の枠が付きます。超えると、バーが赤くなります。目標段数は、その段数まで記録すると「達成」になります。</li>
+      <li><b>表示を切り替える</b>: 目標が要らないときは、オプションの「すべてのカウンター共通の設定」で、目標目数・目標段数の表示をオフにできます（入れた数は消えません）。バーの右の割合（%）も、同じ場所で出し入れできます。</li>
+    </ul>
+    <h3>応援コメント</h3>
+    <ul>
+      <li><b>出る場所と頻度</b>: 「○段目を記録」を押したときだけ、進捗バーの下に一文が出て、次に記録するまで残ります。頻度は、オプションの「応援コメントの頻度」で選びます（出さない／区切りだけ／10段ごと／5段ごと／毎段）。</li>
+      <li><b>区切り</b>: 目標段数の25%・50%・75%と達成、100段ごとは「区切り」です。「出さない」以外なら、頻度に関わらず出ます（25〜75%と達成は、目標段数を入れているとき）。</li>
+      <li><b>定型文と自分の文</b>: 「10段ごと」などのときは、定型文からランダムに出ます。オプションの「定型文を見る」で確認できます。「自分のコメント」に1行に1つ書くと、定型文の代わりに自分の文が使われます。文の中の「{name}」はカウンター名に、「{today}」は今日記録した段数に、「{r}」は記録した段数に置き換わります。</li>
+    </ul>
+    <h3>カレンダーと共有</h3>
+    <ul>
+      <li><b>記録カレンダー</b>: ページの下に、段を記録した日が月ごとに出ます。日付の数字は、その日に記録した段数です。「‹」「›」で月を移動し、「この作品」「すべて」で集計の対象を切り替えます。</li>
+      <li><b>日付をタップ</b>: その日の合計段数と目数が出ます。「段ごとの内訳を見る」で、各段の目数も見られます。</li>
+      <li><b>進み具合を共有</b>: 「現在○段目」の右の共有ボタンで、進み具合の文が作れます。</li>
+      <li><b>その日の記録を共有</b>: 日付をタップしたときの「この日の記録を共有」で、その日の記録の文が作れます。どちらも、端末の共有メニュー、X、コピーで使えます。文は、投稿の前に書き換えられます。</li>
+    </ul>
+    <h3>見た目</h3>
+    <ul>
+      <li><b>色テンプレート</b>: オプションの「このカウンターの色テンプレート」で、カウンターごとに色を選べます（好きな色も選べます）。タブの線、ボタン、バー、背景などが、その色になります。「なし」で、もとの色に戻ります。</li>
+      <li><b>色の設定</b>: ページの一番下の「色の設定」で、全体の色を細かく変えられます。ライト用とダーク用は、別々に保存されます。テンプレートを使っているカウンターでは、「メイン」と「記録」の色はテンプレートが優先されます。「色を初期設定に戻す」で、もとに戻ります（そのカウンターのテンプレートも「なし」になります）。</li>
+      <li><b>ダークモード</b>: 初期設定では、端末の設定に合わせます。オプションの「表示モード」で、ライトかダークに固定できます。</li>
+    </ul>
+    <h3>記録の保存</h3>
+    <ul>
+      <li>記録は、このブラウザの中に保存されます。くわしくは、ページの一番下の「データの保存について」を見てください。</li>
+    </ul>
+  </details></section>
   <section class="card doc">
     <h2 id="palTitle">色の設定</h2>
-    <div class="chips">
-      <span class="chip" style="background:var(--or);color:var(--on-or)">メイン</span>
-      <span class="chip" style="background:var(--or2);color:var(--on-or2)">記録</span>
-      <span class="chip" style="background:var(--ok);color:var(--on-ok)">足す</span>
-      <span class="chip" style="background:var(--ng);color:var(--on-ng)">引く</span>
-    </div>
-    <div class="palnote" id="palNote" hidden><p class="hint" id="palNoteTx"></p><button class="reset" id="palNoColor">このカウンターの色テンプレートを「なし」にする</button></div>
-    <div id="pal"></div>
-    <button class="reset" id="resetC">色を初期設定に戻す</button>
+    <details id="palDetails">
+      <summary>色を調整する</summary>
+      <div class="chips">
+        <span class="chip" style="background:var(--or);color:var(--on-or)">メイン</span>
+        <span class="chip" style="background:var(--or2);color:var(--on-or2)">記録</span>
+        <span class="chip" style="background:var(--ok);color:var(--on-ok)">達成</span>
+        <span class="chip" style="background:var(--ng);color:var(--on-ng)">注意</span>
+      </div>
+      <div class="palnote" id="palNote" hidden><p class="hint" id="palNoteTx"></p><button class="reset" id="palNoColor">このカウンターの色テンプレートを「なし」にする</button></div>
+      <div id="pal"></div>
+      <button class="reset" id="resetC">色を初期設定に戻す</button>
+    </details>
+  </section>
+  <section class="card doc">
+    <h2>データの保存について</h2>
+    <p class="note">記録は、このブラウザの中にだけ保存されています（サーバーには送られません）。ブラウザのキャッシュやサイトデータを消したとき、プライベートブラウズで使ったとき、端末を替えたり初期化したりしたときに、消えることがあります。別の端末には引き継がれません。長いあいだ開かないと消えるブラウザもあります。大事な記録は、スクリーンショットなどで控えておいてください。</p>
   </section>
 </div>
 <script>
@@ -250,21 +416,50 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     {k:'ink',v:'--ink',l:'文字'},
     {k:'or',v:'--or',l:'メイン（色テンプレートなしのときの色）',on:1},
     {k:'or2',v:'--or2',l:'「記録」ボタン',on:1},
-    {k:'ok',v:'--ok',l:'足す',on:1},
-    {k:'ng',v:'--ng',l:'引く',on:1}
+    {k:'ok',v:'--ok',l:'目標に届いたとき',on:1},
+    {k:'ng',v:'--ng',l:'注意（超過・消去）',on:1}
   ];
   var S=load(), mode='add', armed=null, custom=loadC(), root=document.documentElement;
   var baseCol={};
   var cal={y:new Date().getFullYear(),m:new Date().getMonth(),scope:'one',sel:''};
   function blank(n){return {id:Date.now()+Math.random(),name:'Work '+String(n).padStart(2,'0'),count:0,row:1,log:[]};}
+  function sanitize(o){
+    var HEX=/^#[0-9a-f]{6}$/i, DATE=/^\d{4}-\d{2}-\d{2}$/;
+    function n(v,min,def){v=Number(v); return isFinite(v)&&v>=min?Math.floor(v):def;}
+    var cs=(Array.isArray(o.counters)?o.counters:[]).filter(function(c){return c&&typeof c==='object';}).slice(0,50).map(function(c,i){
+      var r={id:typeof c.id==='number'?c.id:Date.now()+i, name:String(c.name==null?'':c.name).slice(0,30)||'無題', count:n(c.count,0,0), row:n(c.row,1,1), log:[]};
+      if(c.target) r.target=n(c.target,1,0);
+      if(c.rowGoal) r.rowGoal=n(c.rowGoal,1,0);
+      if(HEX.test(c.color||'')) r.color=c.color;
+      if(typeof c.msg==='string') r.msg=c.msg.slice(0,400);
+      if(typeof c.lastTpl==='string') r.lastTpl=c.lastTpl.slice(0,400);
+      (Array.isArray(c.log)?c.log:[]).slice(0,20000).forEach(function(l){
+        if(!l||typeof l!=='object') return;
+        var e={row:n(l.row,1,1),total:n(l.total,0,0)};
+        if(typeof l.date==='string'&&DATE.test(l.date)) e.date=l.date;
+        r.log.push(e);
+      });
+      return r;
+    });
+    var op=(o.opt&&typeof o.opt==='object')?o.opt:{}, opt={};
+    ['pct','showTgt','showGoal'].forEach(function(k){if(k in op) opt[k]=!!op[k];});
+    if(['off','ms','10','5','1'].indexOf(op.freq)>-1) opt.freq=op.freq;
+    if(['auto','light','dark'].indexOf(op.theme)>-1) opt.theme=op.theme;
+    if(typeof op.custom==='string') opt.custom=op.custom.slice(0,400);
+    return {counters:cs, active:Math.min(n(o.active,0,0),Math.max(0,cs.length-1)), opt:opt};
+  }
   function load(){
-    try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.counters&&o.counters.length){o.counters.forEach(function(c){var m=/^デフォルト (\d+)$/.exec(c.name); if(m) c.name='Work '+m[1];}); o.opt=Object.assign({pct:true,freq:'ms',custom:'',theme:'auto'},o.opt||{});
+    try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); o=(o&&typeof o==='object')?sanitize(o):null; if(o&&o.counters&&o.counters.length){o.counters.forEach(function(c){var m=/^デフォルト (\d+)$/.exec(c.name); if(m) c.name='Work '+m[1];}); o.opt=Object.assign({pct:true,showTgt:true,showGoal:true,freq:'ms',custom:'',theme:'auto'},o.opt||{});
       var OLDP=['{name}が、また1段ぶん進みました。','1段ずつ、ちゃんと進んでいます。','今日はここまで{today}段です。','肩や目が疲れたら、少し休んでください。','{r}段まで登録しました。','少しずつ、でも確実に増えています。'];
       if(o.opt.custom===OLDP.join('\n')) o.opt.custom='';
       var OLDP2=['{r}段、記録しました。','今日はこれで{today}段。','{name}、また1段のびました。','お、{r}段。','ここまで{r}段。','編んだ分だけ、{name}がのびています。'];
       if(o.opt.custom===OLDP2.join('\n')) o.opt.custom='';
+      var OLDP3=['{r}段到達！','今日の記録：{today}段','適度にストレッチをしましょう','順調ですね','疲れたら休憩も大事ですよ','いいペースです','定期的に目を休めましょう'];
+      if(o.opt.custom===OLDP3.join('\n')) o.opt.custom='';
+      var OLDP4=['いいペースですね','疲れたら、ひと休みしましょう','肩を回して、ストレッチしましょう','遠くを見て、目を休めましょう','一目ずつ、ちゃんと進んでいます'];
+      if(o.opt.custom===OLDP4.join('\n')) o.opt.custom='';
       return o;}}}catch(e){}
-    return {counters:[blank(1)],active:0,opt:{pct:true,freq:'ms',custom:'',theme:'auto'}};
+    return {counters:[blank(1)],active:0,opt:{pct:true,showTgt:true,showGoal:true,freq:'ms',custom:'',theme:'auto'}};
   }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
   function effMode(){
@@ -294,12 +489,18 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     var cm=cc();
     PAL.forEach(function(p){
       var c=cm[p.k];
-      if(c){root.style.setProperty(p.v,c); if(p.on) root.style.setProperty('--on-'+p.k,lum(c)>.55?'#1f2937':'#fff');}
+      if(c&&/^#[0-9a-f]{6}$/i.test(c)){root.style.setProperty(p.v,c); if(p.on) root.style.setProperty('--on-'+p.k,lum(c)>.55?'#1f2937':'#fff');}
       else{root.style.removeProperty(p.v); if(p.on) root.style.removeProperty('--on-'+p.k);}
     });
     var cs=getComputedStyle(root);
     baseCol={bg:cs.getPropertyValue('--bg').trim(),card:cs.getPropertyValue('--card').trim(),or2:cs.getPropertyValue('--or2').trim()};
     var co=cur()&&cur().color, HEX=/^#[0-9a-f]{6}$/i;
+    // 背景の編み目模様も、現在のカウンター色に連動させる
+    var stitchColor=HEX.test(co||'')?co:cs.getPropertyValue('--or').trim();
+    if(!HEX.test(stitchColor)) stitchColor='#4a85c8';
+    var stitchOpacity=effMode()==='dark'?'0.10':'0.14';
+    var stitchSvg="<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><g stroke='"+stitchColor+"' stroke-opacity='"+stitchOpacity+"' stroke-width='1.6' fill='none'><path d='M0 24H48' stroke-dasharray='6 6'/><path d='M24 0V48' stroke-dasharray='6 6' stroke-dashoffset='6'/></g></svg>";
+    root.style.setProperty('--stitch','url(\"data:image/svg+xml,'+encodeURIComponent(stitchSvg)+'\")');
     if(HEX.test(co||'')){
       root.style.setProperty('--acc',co); root.style.setProperty('--on-acc',lum(co)>.55?'#1f2937':'#fff');
       var d2=mixHex(co,'#000000',effMode()==='dark'?.85:.62);
@@ -320,7 +521,10 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     var k=e.target.dataset.k; if(!k) return;
     cc()[k]=e.target.value; applyColors(); saveC();
   });
-  $('resetC').onclick=function(){custom[effMode()]={}; saveC(); applyColors(); buildPal(); syncPal();};
+  $('resetC').onclick=function(){
+    custom[effMode()]={}; delete cur().color; saveC(); render(); buildPal();
+    var b=$('resetC'); b.textContent='戻しました ✓'; setTimeout(function(){b.textContent='色を初期設定に戻す';},1600);
+  };
 
   function mixHex(a,b,t){
     function h(x){return [parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)];}
@@ -329,10 +533,10 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
   }
   function pad(n){return String(n).padStart(2,'0');}
   function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-  var POOL=['{r}段到達！','今日の記録：{today}段','適度にストレッチをしましょう','順調ですね','疲れたら休憩も大事ですよ','いいペースです','定期的に目を休めましょう'];
+  var POOL=['いいペースです','順調ですね','疲れたら目を休めましょう','肩のストレッチもしましょう','休憩も大事ですよ'];
   function makeMsg(c,r,today){
     var f=S.opt.freq; if(f==='off') return '';
-    var g=c.rowGoal||0;
+    var g=gl(c);
     if(g&&r===g) return '目標の'+g+'段まで編み終わりました。';
     if(g){
       var b=(r-1)/g*100, a=r/g*100, T=[[25,'全体の4分の1'],[50,'全体の半分'],[75,'全体の4分の3']];
@@ -353,11 +557,20 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
   var KG='区切りは、目標段数の25%・50%・75%に届いたとき、目標段数に届いたとき、100段ごとです（25%〜75%と目標達成は、目標段数を入れているときだけ）。';
   function freqHint(f){return f==='off'?'応援コメントは出ません。':f==='ms'?'区切りのときだけ出ます。'+KG:(f==='1'?'1段記録するたびに出ます。':f+'段ごとに出ます。')+'区切りのときにも出ます。'+KG;}
   function renderCal(){
-    var logs=cal.scope==='all'?S.counters.reduce(function(a,c){return a.concat(c.log);},[]):cur().log;
+    var logs=[];
+    if(cal.scope==='all'){
+      S.counters.forEach(function(c){
+        c.log.forEach(function(l){logs.push({record:l,name:c.name});});
+      });
+    }else{
+      cur().log.forEach(function(l){logs.push({record:l,name:''});});
+    }
     var by={}, undated=0;
-    logs.forEach(function(l){
+    logs.forEach(function(item){
+      var l=item.record;
       if(!l.date){undated++; return;}
-      var o=by[l.date]||(by[l.date]={rows:0,st:0});o.rows++; o.st+=Number(l.total)||0; 
+      var o=by[l.date]||(by[l.date]={rows:0,st:0,entries:[]});
+      o.rows++; o.st+=Number(l.total)||0; o.entries.push({name:item.name,row:l.row,total:l.total});
     });
     var dim=new Date(cal.y,cal.m+1,0).getDate(), lead=new Date(cal.y,cal.m,1).getDay();
     var pre=cal.y+'-'+pad(cal.m+1)+'-', mx=0, mrows=0, mst=0, mdays=0, d, o;
@@ -375,9 +588,28 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     $('scOne').setAttribute('aria-pressed',String(cal.scope==='one'));
     $('scAll').setAttribute('aria-pressed',String(cal.scope==='all'));
     var t=(cal.m+1)+'月の合計: '+(mdays?mrows+'段・'+mst+'目・'+mdays+'日':'記録なし');
-    if(cal.sel){var p=cal.sel.split('-'); t+='<br>'+(+p[1])+'月'+(+p[2])+'日: '+(by[cal.sel]?by[cal.sel].rows+'段・'+by[cal.sel].st+'目':'記録なし');}
     if(undated) t+='<br>日付のない記録 '+undated+'段は含まれません';
     $('calSum').innerHTML=t;
+    var dv=$('calDay');
+    if(cal.sel){
+      var p=cal.sel.split('-'), selected=by[cal.sel], wd='日月火水木金土'.charAt(new Date(+p[0],+p[1]-1,+p[2]).getDay());
+      dayShareTx=''; var dh='<div class="dayh">'+(+p[1])+'月'+(+p[2])+'日（'+wd+'）</div>';
+      if(selected){
+        var gp={}, order=[], head=(+p[1])+'月'+(+p[2])+'日（'+wd+'）', lines=[];
+        selected.entries.forEach(function(en){var k=en.name||''; if(!gp[k]){gp[k]={r:0,s:0}; order.push(k);} gp[k].r++; gp[k].s+=Number(en.total)||0;});
+        if(cal.scope==='all'&&order.length>1){
+          lines.push(head+'は'+selected.rows+'段・'+selected.st+'目編みました');
+          order.forEach(function(k){lines.push('・'+k+'：'+gp[k].r+'段・'+gp[k].s+'目');});
+        }else{
+          lines.push((cal.scope==='all'?order[0]:cur().name)+'：'+head+'は'+selected.rows+'段・'+selected.st+'目編みました');
+        }
+        lines.push('#編み物'); dayShareTx=lines.join('\n');
+        dh+='<div class="dayt"><b>'+selected.rows+'</b>段　<b>'+selected.st+'</b>目</div><button class="dayshare" id="dayShare"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg>この日の記録を共有</button><details class="dayd"><summary>段ごとの内訳を見る</summary><div class="calentries">'+selected.entries.map(function(entry){
+          return '<div class="calentry"><strong>'+(entry.name?esc(entry.name)+' ・ ':'')+esc(entry.row)+'段目</strong><span>'+esc(entry.total)+'目</span></div>';
+        }).join('')+'</div></details>';
+      }else dh+='<div class="dayn">この日の記録はありません</div>';
+      dv.innerHTML=dh; dv.hidden=false;
+    }else{dv.innerHTML=''; dv.hidden=true;}
   }
   function syncPal(){
     var c=cur(), has=/^#[0-9a-f]{6}$/i.test(c.color||'');
@@ -385,12 +617,15 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     if(has) $('palNoteTx').textContent='「'+c.name+'」は色テンプレートが適用されているため、「メイン」と「記録ボタン」の色は、このカウンターでは反映されません（灰色の欄）。背景とカードは、テンプレートの色を少し混ぜた色になります。';
     ['or','or2'].forEach(function(k){var i=document.querySelector('#pal input[data-k="'+k+'"]'); if(i) i.disabled=has;});
   }
-  var SW=['#3a6ea5','#23907f','#c2557a','#c27a12','#7a5bbf','#5b6770'];
+  var SW=['#4a85c8','#4aa8c4','#4f9d86','#8a7bd0','#d9779a','#d9a43a','#7a8591'];
   function renderSw(c){
     var v=/^#[0-9a-f]{6}$/i.test(c.color||'')?c.color:'';
     $('sws').innerHTML=SW.map(function(x){return '<button class="sw" data-c="'+x+'" style="background:'+x+'" aria-pressed="'+(v===x)+'" aria-label="色 '+x+'"></button>';}).join('')+
       '<input type="color" id="tabColor" value="'+(v||'#3a6ea5')+'" aria-label="好きな色"><button id="tabColorReset">なし</button>';
   }
+  var dayShareTx='';
+  function gl(c){return S.opt.showGoal===false?0:(c.rowGoal||0);}
+  function tl(c){return S.opt.showTgt===false?0:(c.target||0);}
   function render(){
     applyColors();
     var c=cur(), sub=mode==='sub';
@@ -406,30 +641,29 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
       return '<button data-n="'+n+'" aria-label="'+n+'目'+(sub?'減らす':'増やす')+'">'+(sub?'−':'')+n+'</button>';
     }).join('');
     var t=String(c.count);
-    $('num').textContent=t;
-    $('num').style.fontSize=t.length>=4?'44px':t.length===3?'58px':'68px';
+    $('num').innerHTML='<span>'+esc(t)+'</span><small class="u">目</small>';
+    $('num').style.fontSize=t.length>=4?'36px':t.length===3?'46px':'54px';
     $('rowNow').textContent=c.row;
     $('done').textContent=c.row+'段目を記録';
-    var tg=c.target||0;
-    $('sprog').hidden=!tg;
-    $('spct').textContent=tg&&S.opt.pct?Math.min(100,Math.round(c.count/tg*100))+'%':'';
-    if(tg){$('progI').style.width=Math.min(100,c.count/tg*100)+'%'; $('progI').style.background=c.count>tg?'var(--ng)':c.count===tg?'var(--ok)':'';}
-    $('cap').textContent=tg?('目標 1段'+tg+'目 ・ '+(c.count<tg?'あと '+(tg-c.count):c.count===tg?'達成':'超過 +'+(c.count-tg))):'';
+    var showT=S.opt.showTgt!==false, showG=S.opt.showGoal!==false, tg=tl(c);
+    $('sprog').hidden=!showT; $('tgtLab').hidden=!showT; $('rprog').hidden=!showG; $('goalLab').hidden=!showG;
+    $('tgtChk').checked=showT; $('goalChk').checked=showG;
+    $('spSet').hidden=!!tg; $('spct').hidden=!tg;
+    $('spct').textContent=tg?('目標 '+tg+'目 ・ '+(S.opt.pct?Math.min(100,Math.round(c.count/tg*100))+'% ・ ':'')+(c.count<tg?'あと '+(tg-c.count)+'目':c.count===tg?'達成':'超過 +'+(c.count-tg)+'目')):'';
+    if(tg){$('progI').style.width=Math.min(100,c.count/tg*100)+'%'; $('progI').style.background=c.count>tg?'var(--ng)':c.count===tg?'var(--ok)':'';} else{$('progI').style.width='0';}
     $('done').classList.toggle('ready',!!tg&&c.count>=tg);
     if(document.activeElement!==$('tgtIn')) $('tgtIn').value=tg||'';
-    var rg=c.rowGoal||0;
-    $('rowGoal').hidden=!rg;
-    $('rowGoal').textContent=rg?(c.row>rg?'目標 '+rg+'段 達成':'/ 目標 '+rg+'段'):'';
+    var rg=gl(c);
     if(document.activeElement!==$('goalIn')) $('goalIn').value=rg||'';
     $('pctChk').checked=!!S.opt.pct;
     $('freqSel').value=S.opt.freq; $('themeSel').value=S.opt.theme||'auto'; $('freqHint').textContent=freqHint(S.opt.freq);
     if(document.activeElement!==$('cmtIn')) $('cmtIn').value=S.opt.custom;
-    $('rprog').hidden=!rg;
+    $('rpSet').hidden=!!rg; $('rpct').hidden=!rg; if(!rg) $('rprogI').style.width='0';
     if(rg){
       var dn=Math.max(0,Math.min(rg,c.row-1));
       $('rprogI').style.width=(dn/rg*100)+'%';
       $('rprogI').style.background=c.row>rg?'var(--ok)':'';
-      $('rpct').textContent=(S.opt.pct?Math.round(dn/rg*100)+'% ・ ':'')+(c.row>rg?'達成':'あと '+(rg-c.row+1)+'段');
+      $('rpct').textContent='目標 '+rg+'段 ・ '+(S.opt.pct?Math.round(dn/rg*100)+'% ・ ':'')+(c.row>rg?'達成':'あと '+(rg-c.row+1)+'段');
     }
     $('cmt').textContent=c.msg||'';
     $('cmt').hidden=!(c.msg&&S.opt.freq!=='off');
@@ -440,16 +674,16 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     if(document.activeElement!==$('rowIn')) $('rowIn').value=c.row;
     var total=c.log.reduce(function(a,l){return a+(Number(l.total)||0);},0);
     $('logWrap').innerHTML=c.log.length
-      ? '<table><thead><tr><th>段数</th><th>目数</th></tr></thead><tbody>'+
-        c.log.slice().reverse().map(function(l){return '<tr><td>'+esc(l.row)+'</td><td>'+esc(l.total)+'</td></tr>';}).join('')+
-        '</tbody></table><div class="sum">合計 '+total+'目</div>'
+      ? c.log.slice().reverse().map(function(l){
+          return '<div class="lg"><span class="r">'+esc(l.row)+'<small>段目</small></span><span class="m">'+esc(l.total)+'<small>目</small></span></div>';
+        }).join('')+'<div class="sum">合計 '+c.log.length+'段・'+total+'目</div>'
       : '<p class="empty">完了した段がここに記録されます</p>';
     $('undoRow').disabled=!c.log.length;
     $('undoRow').style.opacity=c.log.length?1:.4;
     ['clearLog','delCounter'].forEach(function(id){
       var b=$(id), on=armed===id;
       b.classList.toggle('armed',on);
-      b.textContent=on?'もう一度押して確定':(id==='clearLog'?'ログをすべて消去':'このカウンターを削除');
+      b.textContent=on?(id==='clearLog'?'もう一度押して消去':'もう一度押してカウンターを削除'):(id==='clearLog'?'記録を消去（1段目からやり直す）':'カウンターを削除');
     });
     save();
   }
@@ -486,6 +720,12 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
     c.row++; c.count=0; armed=null; render();
   };
   $('optBtn').onclick=function(){$('sheet').hidden=false; $('optBtn').setAttribute('aria-expanded','true'); $('sheetX').focus();};
+  function openOpts(id){
+    $('sheet').hidden=false; $('optBtn').setAttribute('aria-expanded','true');
+    setTimeout(function(){var el=$(id); if(el){try{el.scrollIntoView({block:'center'});}catch(e){} el.focus();}},60);
+  }
+  $('spSet').onclick=function(){openOpts('tgtIn');};
+  $('rpSet').onclick=function(){openOpts('goalIn');};
   function closeSheet(){$('sheet').hidden=true; $('optBtn').setAttribute('aria-expanded','false');}
   $('sheetX').onclick=closeSheet; $('sheetBg').onclick=closeSheet;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet').hidden) closeSheet();});
@@ -512,6 +752,8 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
   });
   $('sws').addEventListener('input',function(e){if(e.target.id==='tabColor'){cur().color=e.target.value; render();}});
   $('pctChk').onchange=function(){S.opt.pct=this.checked; render();};
+  $('tgtChk').onchange=function(){S.opt.showTgt=this.checked; render();};
+  $('goalChk').onchange=function(){S.opt.showGoal=this.checked; render();};
   $('themeSel').onchange=function(){S.opt.theme=this.value; applyColors(); buildPal(); render();};
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){applyColors(); buildPal(); syncPal();});}catch(e){}
   $('freqSel').onchange=function(){S.opt.freq=this.value; if(this.value==='off') S.counters.forEach(function(c){c.msg='';}); render();};
@@ -520,9 +762,49 @@ td{text-align:center;padding:9px 6px;color:var(--sub)}
   $('calNext').onclick=function(){cal.m++; if(cal.m>11){cal.m=0; cal.y++;} cal.sel=''; renderCal();};
   $('scOne').onclick=function(){cal.scope='one'; renderCal();};
   $('scAll').onclick=function(){cal.scope='all'; renderCal();};
-  $('calGrid').addEventListener('click',function(e){var b=e.target.closest('.day'); if(!b) return; cal.sel=cal.sel===b.dataset.d?'':b.dataset.d; renderCal();});
+  $('calGrid').addEventListener('click',function(e){var b=e.target.closest('.day'); if(!b) return; cal.sel=cal.sel===b.dataset.d?'':b.dataset.d; renderCal(); var dv=$('calDay'); if(cal.sel&&dv.scrollIntoView){try{dv.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}});
   $('stdList').innerHTML=POOL.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
   $('stdFill').onclick=function(){S.opt.custom=POOL.join('\n'); render();};
+  function pageUrl(){
+    try{if(window.top!==window.self) return '';}catch(e){return '';}
+    return /^https?:$/.test(location.protocol)?location.origin+location.pathname:'';
+  }
+  function shareText(){
+    var c=cur(), g=gl(c), dn=Math.max(0,c.row-1), today=ymd(new Date());
+    var tn=c.log.filter(function(l){return l.date===today;}).length;
+    var L=[c.name+'：'+dn+'段まで編みました'+(g?'（目標'+g+'段の'+Math.round(Math.min(dn,g)/g*100)+'%）':'')];
+    if(tn) L.push('今日は'+tn+'段');
+    L.push('#編み物');
+    return L.join('\n');
+  }
+  function shareMsg(t){var m=$('shareMsg'); m.textContent=t; m.className=t?'note':'hint';}
+  function closeShare(){$('shareSheet').hidden=true;}
+  function openShare(t){
+    $('shareTx').value=t;
+    shareMsg(pageUrl()?'投稿・共有には、このページのURLも付きます。':'');
+    $('shareNative').hidden=!navigator.share;
+    $('shareSheet').hidden=false; $('shareX').focus();
+  };
+  $('shareBtn').onclick=function(){openShare(shareText());};
+  $('calDay').addEventListener('click',function(e){if(e.target.closest('#dayShare')&&dayShareTx) openShare(dayShareTx);});
+  $('shareX').onclick=closeShare; $('shareBg').onclick=closeShare;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('shareSheet').hidden) closeShare();});
+  $('shareNative').onclick=function(){
+    var d={text:$('shareTx').value}, u=pageUrl(); if(u) d.url=u;
+    function fail(){shareMsg('この画面では、端末の共有メニューを開けませんでした（アプリの中の表示では、使えないことがあります）。「文をコピーする」を使うか、このページをブラウザで直接開いてください。');}
+    try{var pr=navigator.share(d); if(pr&&pr.catch) pr.catch(function(e){if(!e||e.name!=='AbortError') fail();});}
+    catch(e){fail();}
+  };
+  $('shareToX').onclick=function(){
+    var u=pageUrl(), q='https://twitter.com/intent/tweet?text='+encodeURIComponent($('shareTx').value)+(u?'&url='+encodeURIComponent(u):'');
+    var w=null; try{w=window.open(q,'_blank');}catch(e){}
+    if(w){try{w.opener=null;}catch(e){}} else shareMsg('投稿画面を開けませんでした。文をコピーして、Xに貼り付けてください。');
+  };
+  $('shareCopy').onclick=function(){
+    var tx=$('shareTx'), u=pageUrl(), val=tx.value+(u?'\n'+u:'');
+    function fb(){try{tx.focus(); tx.select(); var ok=document.execCommand&&document.execCommand('copy'); shareMsg(ok?'コピーしました。':'文を選択しました。コピーして使ってください。');}catch(e){shareMsg('文を選択して、コピーしてください。');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(function(){shareMsg('コピーしました。');},fb); else fb();
+  };
   $('palNoColor').onclick=function(){delete cur().color; render();};
   applyColors(); buildPal(); render();
 })();
