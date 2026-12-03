@@ -169,6 +169,9 @@ button{border-radius:var(--rad)}
 .tab{border-radius:14px 14px 0 0;font-weight:500;border-left-width:1.5px;border-right-width:1.5px;border-top-width:1.5px}
 .card.first{border-top-left-radius:0}
 .tab.add{color:var(--acc-t)}
+.tab.add:disabled{opacity:.4;cursor:default}
+.tabnote{margin:0 4px 6px;font-size:12px;color:var(--sub)}
+.tabnote[hidden]{display:none}
 /* カウンター本体 */
 .cnt>button{width:58px;height:58px;border-radius:18px;box-shadow:none;font-size:32px;font-weight:700}
 .cnt>button.amt{font-size:17px}
@@ -242,6 +245,7 @@ button{border-radius:var(--rad)}
 <body>
 <main>
   <header class="top"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11.5" cy="11.5" r="8.5"/><path d="M4 8.5c4.5 2 10.5 2 15-.5M3.3 12.8c5 1.8 11 1.8 16.4-.6M5.4 17.2c3.8-1.8 8.4-2.4 12.8-1.2"/><path d="M17 18c1.8 1.6 3.8 1.8 4.8.2"/></svg><h1>Knitting Counter</h1></header>
+  <p class="tabnote" id="tabNote" hidden>カウンターは50個までです</p>
   <div class="tabs" id="tabs" role="tablist" aria-label="カウンター"></div>
 
   <section class="card first">
@@ -477,7 +481,7 @@ button{border-radius:var(--rad)}
   }
   function cc(){return custom[effMode()];}
   function saveC(){try{localStorage.setItem(CK,JSON.stringify(custom));}catch(e){}}
-  var MAX=99999, lastFocus=null, shareLast=null, lastDone=0;
+  var MAX=99999, MAXTAB=50, lastFocus=null, shareLast=null, lastDone=0;
   function cur(){return S.counters[S.active];}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   var $=function(id){return document.getElementById(id);};
@@ -635,7 +639,8 @@ button{border-radius:var(--rad)}
     var c=cur(), sub=mode==='sub';
     $('tabs').innerHTML=S.counters.map(function(x,i){
       return '<button class="tab" role="tab" aria-selected="'+(i===S.active)+'" data-i="'+i+'"'+(/^#[0-9a-f]{6}$/i.test(x.color||'')?' style="--tc:'+x.color+'"':'')+'>'+esc(x.name)+'</button>';
-    }).join('')+'<button class="tab add" data-add="1" aria-label="カウンターを追加">＋</button>';
+    }).join('')+(S.counters.length>=MAXTAB?'<button class="tab add" data-add="1" disabled aria-label="カウンターは'+MAXTAB+'個までです">＋</button>':'<button class="tab add" data-add="1" aria-label="カウンターを追加">＋</button>');
+    $('tabNote').hidden=S.counters.length<MAXTAB;
     var at=$('tabs').querySelector('[aria-selected="true"]');
     if(at){var tb=$('tabs'); if(at.offsetLeft<tb.scrollLeft||at.offsetLeft+at.offsetWidth>tb.scrollLeft+tb.clientWidth) tb.scrollLeft=at.offsetLeft-8;}
     $('mAdd').setAttribute('aria-pressed',String(!sub));
@@ -702,7 +707,7 @@ button{border-radius:var(--rad)}
 
   $('tabs').addEventListener('click',function(e){
     var t=e.target.closest('button'); if(!t) return;
-    if(t.dataset.add){S.counters.push(blank(S.counters.length+1)); S.active=S.counters.length-1; armed=null; render(); return;}
+    if(t.dataset.add){if(S.counters.length>=MAXTAB) return; S.counters.push(blank(S.counters.length+1)); S.active=S.counters.length-1; armed=null; render(); return;}
     if(t.dataset.i===undefined) return;
     S.active=+t.dataset.i; armed=null; render();
   });
